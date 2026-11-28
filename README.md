@@ -1,6 +1,13 @@
-# KariyerBul — İstatistik & Analitik Kariyer Platformu
+# KariyerBul — Kişisel Kariyer Platformu
 
-Express + MongoDB (Mongoose) ile çalışan, her kullanıcının kendi profili olan kariyer platformu.
+Express + MongoDB (Mongoose) ile çalışan, her kullanıcının kendi profili olan modern kariyer platformu.
+
+## Özellikler
+- **İş arayan & Şirket** hesap türleri
+- Zengin özgeçmiş: özet, teknik yetkinlikler, iş deneyimi, üniversite/eğitim, projeler, yabancı diller, referanslar, çalıştığı kişiler
+- Kişiselleştirilmiş ilan listesi (profil eşleşmesi + incelenen / “bana göre değil” öğrenmesi)
+- Kaydedilen ilanlar, başvurular, AI niyet mektubu (Gemini veya yerleşik yedek)
+- Canva tarzı modern arayüz (mor → turkuaz, yuvarlak kartlar, yumuşak gölgeler)
 
 ## Kurulum
 1. `npm install`
@@ -12,12 +19,12 @@ Express + MongoDB (Mongoose) ile çalışan, her kullanıcının kendi profili o
 
 ## Yapı
 - `server.js` — API, oturum (JWT + httpOnly çerez), MongoDB modelleri, AI niyet mektubu vekil servisi
-- `public/index.html` — Giriş / hesap oluşturma ekranı (ana sayfa)
+- `public/index.html` — Giriş / hesap oluşturma (iş arayan veya şirket)
 - `views/app.html` — Ana uygulama; sunucu, giriş yapan kullanıcının verisini sayfaya gömer
 - `public/theme.css` — Canva tarzı tema
 
 ## Veri modeli
-- `users`: e-posta, şifre özeti (bcrypt), profil, kaydedilen ilanlar, başvurular
+- `users`: e-posta, şifre özeti, rol (seeker/company), profil (eğitim, projeler, diller, referanslar, meslektaşlar dahil), kaydedilenler, incelenenler, “bana göre değil”, başvurular
 - `jobs`: iş ilanları
 
 ## AI niyet mektubu

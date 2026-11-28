@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KariyerBul — İstatistik & Analitik Kariyer Platformu</title>
+  <title>KariyerBul — Kişisel Kariyer Platformu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -377,105 +377,360 @@
     <!-- SEKMELER: 4) ÖZGEÇMİŞİM (BERKAY SAĞ PROFİLİ)              -->
     <!-- ========================================================= -->
     <section id="view-ozgecmisim" class="hidden space-y-6">
+      <!-- Üst profil başlığı -->
       <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5 sm:p-6">
-        <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-mint-500 text-white text-xl font-extrabold flex items-center justify-center shadow-lg">{{INITIALS}}</div>
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-mint-50 text-mint-700 border border-mint-200/70 mb-1.5">Hızlı Başvuruya Hazır Profil</span>
+              <h1 class="text-2xl font-bold text-slate-900">{{NAME}}</h1>
+              <p class="text-sm font-medium text-brand-700 mt-0.5">{{TITLE}}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveProfileChanges()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-mint-600 hover:bg-mint-700 text-white shadow-xs transition">Profili Kaydet</button>
+            <button type="button" onclick="switchTab('ilanlar')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition">Uygun İlanları Gör</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Özet + İletişim -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5 space-y-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Profesyonel Özet (AI Niyet Mektubu Kaynağı)</h2>
+          <textarea id="cv-summary-input" rows="4" class="w-full p-3 text-sm text-slate-700 leading-relaxed rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-500 outline-none transition">{{SUMMARY}}</textarea>
+        </div>
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+          <h2 class="text-sm font-bold text-slate-900 mb-3">İletişim & Tercihler</h2>
+          <div class="space-y-2.5 text-xs sm:text-sm">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ad Soyad</label>
+              <input id="cv-name-input" type="text" value="{{NAME}}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ünvan</label>
+              <input id="cv-title-input" type="text" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" placeholder="Örn: Veri Analisti • İzmir" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Lokasyon & Çalışma Tercihi</label>
+              <input id="cv-location-input" type="text" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" placeholder="İzmir (Ofisten / Hibrit / Uzaktan)" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">E-posta</label>
+                <input id="cv-email-input" type="email" value="{{EMAIL}}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Telefon</label>
+                <input id="cv-phone-input" type="text" value="{{PHONE}}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Teknik Yetkinlikler -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Teknik Yetkinlikler (Eşleştirme Havuzu)</h2>
+        <div id="cv-skills-editor" class="flex flex-wrap gap-1.5 mb-3"></div>
+        <div class="flex gap-2">
+          <input id="cv-new-skill-input" type="text" placeholder="Yeni yetkinlik ekle (örn: Power BI, Python, SQL)..." onkeydown="if(event.key==='Enter'){event.preventDefault(); addProfileSkill();}" class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:border-brand-500 outline-none" />
+          <button type="button" onclick="addProfileSkill()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition">Ekle</button>
+        </div>
+      </div>
+
+      <!-- Deneyim -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">İş Deneyimi</h2>
+          <button type="button" onclick="toggleForm('exp-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Deneyim Ekle</button>
+        </div>
+        <div id="exp-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Pozisyon / Rol</label>
+              <input id="exp-role" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: Veri Analisti" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Şirket / Kurum</label>
+              <input id="exp-org" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Şirket adı" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İl</label>
+              <select id="exp-city" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Bursa</option>
+                <option>Antalya</option><option>Adana</option><option>Konya</option><option>Gaziantep</option>
+                <option>Kocaeli</option><option>Mersin</option><option>Diğer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Çalışma Şekli</label>
+              <select id="exp-mode" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>Ofisten</option><option>Hibrit</option><option>Uzaktan</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Başlangıç</label>
+              <input id="exp-start" type="month" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Bitiş</label>
+              <input id="exp-end" type="month" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+              <label class="inline-flex items-center gap-1.5 mt-1 text-[11px] text-slate-500"><input type="checkbox" id="exp-current" class="rounded" /> Hâlâ çalışıyorum</label>
+            </div>
+          </div>
           <div>
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-mint-50 text-mint-700 border border-mint-200/70 mb-2">
-              Hızlı Başvuruya Hazır Profil
-            </span>
-            <h1 class="text-2xl font-bold text-slate-900">{{NAME}}</h1>
-            <p class="text-sm font-medium text-brand-700 mt-0.5">{{TITLE}}</p>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Açıklama / Sorumluluklar</label>
+            <textarea id="exp-detail" rows="2" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Kısa açıklama..."></textarea>
           </div>
-          <button
-            type="button"
-            onclick="switchTab('ilanlar')"
-            class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-xs transition"
-          >
-            Uygun İlanları Gör
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
-          <div class="lg:col-span-7 space-y-5">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Profesyonel Özet (AI Niyet Mektubu Kaynağı)</h2>
-                <button
-                  type="button"
-                  onclick="saveProfileChanges()"
-                  class="px-3 py-1 rounded-lg text-xs font-semibold bg-mint-600 hover:bg-mint-700 text-white transition"
-                >
-                  Profil Değişikliklerini Kaydet
-                </button>
-              </div>
-              <textarea
-                id="cv-summary-input"
-                rows="3"
-                class="w-full p-3 text-sm text-slate-700 leading-relaxed rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:border-brand-500 outline-none transition"
-              >{{SUMMARY}}</textarea>
-            </div>
-
-            <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Eğitim & Uygulamalı Deneyim</h2>
-              <div id="cv-experiences-preview" class="space-y-2.5">
-                <!-- JS ile canlı CV deneyim kartları render edilir -->
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-5 space-y-5">
-            <div class="p-4 rounded-2xl bg-slate-50/90 border border-slate-200/80">
-              <h2 class="text-sm font-bold text-slate-900 mb-3">İletişim ve Çalışma Tercihleri</h2>
-              <div class="space-y-2.5 text-xs sm:text-sm">
-                <div>
-                  <label for="cv-name-input" class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ad Soyad</label>
-                  <input id="cv-name-input" type="text" value="{{NAME}}" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
-                </div>
-                <div>
-                  <label for="cv-location-input" class="block text-[11px] font-semibold text-slate-500 mb-0.5">Lokasyon & Çalışma Tercihi</label>
-                  <input id="cv-location-input" type="text" value="İzmir (Ofisten / Hibrit / Uzaktan)" class="w-full px-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div>
-                    <label for="cv-email-input" class="block text-[11px] font-semibold text-slate-500 mb-0.5">E-posta</label>
-                    <input id="cv-email-input" type="email" value="{{EMAIL}}" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
-                  </div>
-                  <div>
-                    <label for="cv-phone-input" class="block text-[11px] font-semibold text-slate-500 mb-0.5">Telefon</label>
-                    <input id="cv-phone-input" type="text" value="{{PHONE}}" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
-                  </div>
-                </div>
-                <div>
-                  <label for="cv-lang-input" class="block text-[11px] font-semibold text-slate-500 mb-0.5">Yabancı Dil</label>
-                  <input id="cv-lang-input" type="text" value="İngilizce (B2 - İyi Seviye)" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 bg-white focus:border-brand-500 outline-none" />
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Teknik Yetkinlikler (AI Eşleştirme Havuzu)</h2>
-              <div id="cv-skills-editor" class="flex flex-wrap gap-1.5 mb-2.5">
-                <!-- JS ile render edilir -->
-              </div>
-              <div class="flex gap-2">
-                <input
-                  id="cv-new-skill-input"
-                  type="text"
-                  placeholder="Yeni yetkinlik ekle (örn: Power Query)..."
-                  onkeydown="if(event.key==='Enter'){event.preventDefault(); addProfileSkill();}"
-                  class="flex-1 px-3 py-1.5 text-xs rounded-xl border border-slate-200 focus:border-brand-500 outline-none"
-                />
-                <button
-                  type="button"
-                  onclick="addProfileSkill()"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition"
-                >
-                  Ekle
-                </button>
-              </div>
-            </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitExperience()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('exp-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
           </div>
         </div>
+        <div id="cv-experiences-preview" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Eğitim (Üniversite) -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Eğitim & Üniversite</h2>
+          <button type="button" onclick="toggleForm('edu-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Eğitim Ekle</button>
+        </div>
+        <div id="edu-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Okul / Üniversite Adı</label>
+              <input id="edu-school" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: Ege Üniversitesi" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İl</label>
+              <select id="edu-city" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" onchange="fillDistricts('edu-city','edu-district')">
+                <option value="">Seçiniz</option>
+                <option>İstanbul</option><option>Ankara</option><option>İzmir</option><option>Bursa</option>
+                <option>Antalya</option><option>Adana</option><option>Konya</option><option>Gaziantep</option>
+                <option>Kocaeli</option><option>Mersin</option><option>Eskişehir</option><option>Trabzon</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İlçe</label>
+              <select id="edu-district" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Önce il seçin</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Derece</label>
+              <select id="edu-degree" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>Lise</option><option>Ön Lisans</option><option>Lisans</option>
+                <option>Yüksek Lisans</option><option>Doktora</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Bölüm / Alan</label>
+              <input id="edu-field" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: İstatistik" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Başlangıç Yılı</label>
+              <select id="edu-start" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Bitiş Yılı</label>
+              <select id="edu-end" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Durum</label>
+              <select id="edu-status" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="mezun">Mezun</option>
+                <option value="devam">Devam ediyor</option>
+                <option value="terk">Terk / Yarım bırakıldı</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Mezuniyet Notu (GPA / 4.00)</label>
+              <input id="edu-gpa" type="number" step="0.01" min="0" max="4" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: 3.25" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ek Not / Açıklama</label>
+            <textarea id="edu-detail" rows="2" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Onur belgesi, burs vb."></textarea>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitEducation()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('edu-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
+          </div>
+        </div>
+        <div id="cv-education-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Projeler -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Projeler</h2>
+          <button type="button" onclick="toggleForm('proj-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Proje Ekle</button>
+        </div>
+        <div id="proj-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Proje Adı</label>
+              <input id="proj-name" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Proje başlığı" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Yıl</label>
+              <select id="proj-year" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200"></select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Tür</label>
+              <select id="proj-type" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>Okul Projesi</option><option>Kişisel Proje</option><option>İş / Kurumsal</option>
+                <option>Açık Kaynak</option><option>Hackathon / Yarışma</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Teknolojiler / Araçlar</label>
+              <input id="proj-tech" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Python, Power BI, SQL..." />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Açıklama</label>
+              <textarea id="proj-desc" rows="2" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Ne yaptınız, sonuç ne oldu?"></textarea>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Link (GitHub, demo vb.)</label>
+              <input id="proj-link" type="url" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="https://..." />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitProject()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('proj-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
+          </div>
+        </div>
+        <div id="cv-projects-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Yabancı Diller -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Yabancı Diller</h2>
+          <button type="button" onclick="toggleForm('lang-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Dil Ekle</button>
+        </div>
+        <div id="lang-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Dil</label>
+              <select id="lang-name" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>İngilizce</option><option>Almanca</option><option>Fransızca</option>
+                <option>İspanyolca</option><option>İtalyanca</option><option>Rusça</option>
+                <option>Arapça</option><option>Çince</option><option>Japonca</option>
+                <option>Korece</option><option>Diğer</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Seviye (CEFR)</label>
+              <select id="lang-level" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>A1 - Başlangıç</option><option>A2 - Temel</option>
+                <option>B1 - Orta</option><option>B2 - Orta-Üstü</option>
+                <option>C1 - İleri</option><option>C2 - Yetkin</option>
+                <option>Anadil</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Belge / Sertifika</label>
+              <select id="lang-cert" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Yok / Seçiniz</option>
+                <option>YDS</option><option>YÖKDİL</option><option>TOEFL</option>
+                <option>IELTS</option><option>Goethe</option><option>DELF/DALF</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitLanguage()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('lang-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
+          </div>
+        </div>
+        <div id="cv-languages-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Referanslar -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Referanslar</h2>
+          <button type="button" onclick="toggleForm('ref-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Referans Ekle</button>
+        </div>
+        <div id="ref-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ad Soyad</label>
+              <input id="ref-name" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ünvan</label>
+              <input id="ref-title" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: Takım Lideri" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Şirket</label>
+              <input id="ref-company" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İlişki</label>
+              <select id="ref-relation" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200">
+                <option value="">Seçiniz</option>
+                <option>Eski Yöneticim</option><option>Eski İş Arkadaşım</option>
+                <option>Akademik Danışman</option><option>Müşteri / İş Ortağı</option>
+                <option>Diğer</option>
+              </select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İletişim (e-posta veya telefon)</label>
+              <input id="ref-contact" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitReference()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('ref-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
+          </div>
+        </div>
+        <div id="cv-references-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Çalıştığım Kişiler / Meslektaşlar -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-soft p-5">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Çalıştığım Kişiler / Meslektaşlar</h2>
+          <button type="button" onclick="toggleForm('col-form')" class="px-3 py-1 rounded-lg text-xs font-semibold bg-brand-50 text-brand-700 hover:bg-brand-100 transition">+ Kişi Ekle</button>
+        </div>
+        <div id="col-form" class="hidden mb-4 p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Ad Soyad</label>
+              <input id="col-name" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Rolü</label>
+              <input id="col-role" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Örn: Veri Analisti" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">Şirket</label>
+              <input id="col-company" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-500 mb-0.5">İlişki Notu</label>
+              <input id="col-note" type="text" class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200" placeholder="Aynı ekipte 2 yıl çalıştık vb." />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="submitColleague()" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white hover:bg-brand-700">Kaydet</button>
+            <button type="button" onclick="toggleForm('col-form')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-slate-200 text-slate-700">İptal</button>
+          </div>
+        </div>
+        <div id="cv-colleagues-list" class="space-y-2.5"></div>
       </div>
     </section>
 
@@ -868,14 +1123,18 @@
       selectedSkills: new Set(),
       softSecondary: false,
       sortBy: 'smart',
-      selectedJobId: JOBS_DATA[0].id,
+      selectedJobId: (JOBS_DATA[0] && JOBS_DATA[0].id) || null,
       savedIds: loadSavedIds(),
+      viewedIds: new Set(window.__BOOT.viewedIds || []),
+      notForMeIds: new Set(window.__BOOT.notForMeIds || []),
       applications: loadApplications(),
       appFilter: 'ALL',
       showArchivedApps: false,
       profile: loadProfile(),
       applyingJobId: null,
-      viewedLetterIndex: null
+      viewedLetterIndex: null,
+      hideViewed: false,
+      hideNotForMe: true
     };
 
     // =========================================================================
@@ -887,7 +1146,13 @@
       _persistTimer = setTimeout(() => {
         fetch('/api/me/state', {
           method: 'PUT', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ profile: state.profile, savedIds: Array.from(state.savedIds), applications: state.applications })
+          body: JSON.stringify({
+            profile: state.profile,
+            savedIds: Array.from(state.savedIds),
+            viewedIds: Array.from(state.viewedIds),
+            notForMeIds: Array.from(state.notForMeIds),
+            applications: state.applications
+          })
         }).then(r => { if (r.status === 401) location.href = '/'; }).catch(() => showToast('Değişiklikler sunucuya kaydedilemedi.', 'info'));
       }, 350);
     }
@@ -1063,7 +1328,15 @@
     }
 
     function getFilteredAndRankedJobs() {
-      const evaluated = JOBS_DATA.map(evaluateJobRelevance);
+      let base = JOBS_DATA;
+      // “Bana göre değil” işaretlenenleri varsayılan olarak gizle (kişiselleştirilmiş öğrenme)
+      if (state.hideNotForMe) {
+        base = base.filter(j => !state.notForMeIds.has(j.id));
+      }
+      // Başvuru yapılanları istek halinde gizle (varsayılan kapalı)
+      // if (state.hideApplied) base = base.filter(j => !state.applications.some(a => a.jobId === j.id));
+
+      const evaluated = base.map(evaluateJobRelevance);
       const hasPrimary = tokenizeTurkish(state.keyword, false).length > 0;
       let isPartialFallback = false;
 
@@ -1387,6 +1660,18 @@
               >
                 ${isSaved ? 'Kaydedildi' : 'Kaydet'}
               </button>
+              <button
+                type="button"
+                onclick="markNotForMe('${job.id}')"
+                class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+                  state.notForMeIds.has(job.id)
+                    ? 'bg-rose-50 text-rose-700 border-rose-200'
+                    : 'bg-white hover:bg-slate-50 text-slate-600 border-slate-200'
+                }"
+                title="Bu ilanı bana göre değil olarak işaretle; sistem öğrenir"
+              >
+                ${state.notForMeIds.has(job.id) ? 'Önerilerden çıkarıldı' : 'Bana göre değil'}
+              </button>
             </div>
           </div>
 
@@ -1554,29 +1839,27 @@
       }).join('');
     }
 
-    function renderProfileTab() {
+    function ensureProfileArrays() {
       const p = state.profile;
-      const setVal = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.value = val;
-      };
+      if (!Array.isArray(p.skills)) p.skills = [];
+      if (!Array.isArray(p.experiences)) p.experiences = [];
+      if (!Array.isArray(p.education)) p.education = [];
+      if (!Array.isArray(p.projects)) p.projects = [];
+      if (!Array.isArray(p.languages)) p.languages = [];
+      if (!Array.isArray(p.references)) p.references = [];
+      if (!Array.isArray(p.colleagues)) p.colleagues = [];
+    }
+
+    function renderProfileTab() {
+      ensureProfileArrays();
+      const p = state.profile;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
       setVal('cv-summary-input', p.summary);
       setVal('cv-name-input', p.name);
+      setVal('cv-title-input', p.title);
       setVal('cv-location-input', p.location);
       setVal('cv-email-input', p.email);
       setVal('cv-phone-input', p.phone);
-      setVal('cv-lang-input', p.language);
-
-      const expContainer = document.getElementById('cv-experiences-preview');
-      if (expContainer) {
-        expContainer.innerHTML = p.experiences.map(exp => `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
-            <div class="text-xs sm:text-sm font-bold text-slate-900">${exp.role}</div>
-            <div class="text-[11px] font-semibold text-brand-700 mt-0.5">${exp.org}</div>
-            <p class="text-xs text-slate-600 mt-1">${exp.detail}</p>
-          </div>
-        `).join('');
-      }
 
       const skillsContainer = document.getElementById('cv-skills-editor');
       if (skillsContainer) {
@@ -1585,7 +1868,88 @@
             <span>${skill}</span>
             <button type="button" onclick="removeProfileSkill(${idx})" class="hover:text-rose-600 font-bold" aria-label="Sil">×</button>
           </span>
-        `).join('');
+        `).join('') || '<span class="text-xs text-slate-400">Henüz yetkinlik eklenmedi</span>';
+      }
+
+      const expContainer = document.getElementById('cv-experiences-preview');
+      if (expContainer) {
+        expContainer.innerHTML = p.experiences.length ? p.experiences.map((exp, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 group relative">
+            <button type="button" onclick="removeExperience(${idx})" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-rose-500 text-xs font-bold">×</button>
+            <div class="text-xs sm:text-sm font-bold text-slate-900">${exp.role || 'Rol'}</div>
+            <div class="text-[11px] font-semibold text-brand-700 mt-0.5">${exp.org || ''}${exp.city ? ' • ' + exp.city : ''}${exp.mode ? ' • ' + exp.mode : ''}</div>
+            <div class="text-[11px] text-slate-500">${exp.start || ''}${exp.end ? ' – ' + exp.end : ''}</div>
+            ${exp.detail ? `<p class="text-xs text-slate-600 mt-1">${exp.detail}</p>` : ''}
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400">Henüz deneyim eklenmedi. + Deneyim Ekle ile ekleyin.</p>';
+      }
+
+      const eduContainer = document.getElementById('cv-education-list');
+      if (eduContainer) {
+        eduContainer.innerHTML = p.education.length ? p.education.map((e, idx) => {
+          const statusLabel = e.status === 'mezun' ? 'Mezun' : e.status === 'devam' ? 'Devam ediyor' : e.status === 'terk' ? 'Yarım bırakıldı' : (e.status || '');
+          const loc = [e.city, e.district].filter(Boolean).join(' / ');
+          return `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 group relative">
+            <button type="button" onclick="removeEducation(${idx})" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-rose-500 text-xs font-bold">×</button>
+            <div class="text-sm font-bold text-slate-900">${e.school || 'Okul / Üniversite'}</div>
+            <div class="text-[11px] font-semibold text-brand-700 mt-0.5">${e.degree || ''} ${e.field ? '• ' + e.field : ''}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5 flex flex-wrap gap-x-2 gap-y-0.5">
+              ${loc ? `<span>${loc}</span>` : ''}
+              ${e.years ? `<span>${e.years}</span>` : ''}
+              ${statusLabel ? `<span class="font-semibold ${e.status==='mezun'?'text-mint-700':e.status==='devam'?'text-amber-700':'text-slate-500'}">${statusLabel}</span>` : ''}
+              ${e.gpa ? `<span>GPA: ${e.gpa}</span>` : ''}
+            </div>
+            ${e.detail ? `<p class="text-xs text-slate-600 mt-1">${e.detail}</p>` : ''}
+          </div>`;
+        }).join('') : '<p class="text-xs text-slate-400">Üniversite / eğitim bilgisi ekleyin.</p>';
+      }
+
+      const projContainer = document.getElementById('cv-projects-list');
+      if (projContainer) {
+        projContainer.innerHTML = p.projects.length ? p.projects.map((pr, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 group relative">
+            <button type="button" onclick="removeProject(${idx})" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-rose-500 text-xs font-bold">×</button>
+            <div class="text-sm font-bold text-slate-900">${pr.name || 'Proje'}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${pr.year || ''} ${pr.type ? '• ' + pr.type : ''} ${pr.tech ? '• ' + pr.tech : ''}</div>
+            <p class="text-xs text-slate-600 mt-1">${pr.description || ''}</p>
+            ${pr.link ? `<a href="${pr.link}" target="_blank" class="text-[11px] text-brand-600 hover:underline mt-1 inline-block">${pr.link}</a>` : ''}
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400">Projelerinizi ekleyin (okul, kişisel, iş).</p>';
+      }
+
+      const langContainer = document.getElementById('cv-languages-list');
+      if (langContainer) {
+        langContainer.innerHTML = p.languages.length ? p.languages.map((l, idx) => `
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mint-50 border border-mint-200 text-xs font-semibold text-mint-800 mr-1.5 mb-1.5">
+            ${l.lang || 'Dil'} ${l.level ? '• ' + l.level : ''}
+            <button type="button" onclick="removeLanguage(${idx})" class="text-rose-500 font-bold">×</button>
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400">Yabancı dil ekleyin.</p>';
+      }
+
+      const refContainer = document.getElementById('cv-references-list');
+      if (refContainer) {
+        refContainer.innerHTML = p.references.length ? p.references.map((r, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 group relative">
+            <button type="button" onclick="removeReference(${idx})" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-rose-500 text-xs font-bold">×</button>
+            <div class="text-sm font-bold text-slate-900">${r.name || 'İsim'}</div>
+            <div class="text-[11px] font-semibold text-brand-700">${r.title || ''} ${r.company ? '• ' + r.company : ''}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">${r.relation || ''} ${r.contact ? '• ' + r.contact : ''}</div>
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400">Referans ekleyin.</p>';
+      }
+
+      const colContainer = document.getElementById('cv-colleagues-list');
+      if (colContainer) {
+        colContainer.innerHTML = p.colleagues.length ? p.colleagues.map((c, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 group relative">
+            <button type="button" onclick="removeColleague(${idx})" class="absolute top-2 right-2 opacity-0 group-hover:opacity-100 text-rose-500 text-xs font-bold">×</button>
+            <div class="text-sm font-bold text-slate-900">${c.name || 'İsim'}</div>
+            <div class="text-[11px] font-semibold text-brand-700">${c.role || ''} ${c.company ? '• ' + c.company : ''}</div>
+            ${c.note ? `<p class="text-xs text-slate-600 mt-1">${c.note}</p>` : ''}
+          </div>
+        `).join('') : '<p class="text-xs text-slate-400">Birlikte çalıştığınız kişileri ekleyin.</p>';
       }
     }
 
@@ -1608,7 +1972,23 @@
 
     function selectJob(jobId) {
       state.selectedJobId = jobId;
+      if (jobId && !state.viewedIds.has(jobId)) {
+        state.viewedIds.add(jobId);
+        persistState();
+      }
       renderJobsView();
+    }
+
+    function markNotForMe(jobId) {
+      if (state.notForMeIds.has(jobId)) {
+        state.notForMeIds.delete(jobId);
+        showToast('İlan tekrar önerilere açıldı.', 'info');
+      } else {
+        state.notForMeIds.add(jobId);
+        showToast('“Bana göre değil” olarak işaretlendi. Kişiselleştirme buna göre öğrenir.', 'info');
+      }
+      persistState();
+      refreshAll();
     }
 
     function toggleSaveJob(jobId) {
@@ -1672,18 +2052,21 @@
     }
 
     function saveProfileChanges() {
-      state.profile.summary = document.getElementById('cv-summary-input').value.trim();
-      state.profile.name = document.getElementById('cv-name-input').value.trim();
-      state.profile.location = document.getElementById('cv-location-input').value.trim();
-      state.profile.email = document.getElementById('cv-email-input').value.trim();
-      state.profile.phone = document.getElementById('cv-phone-input').value.trim();
-      state.profile.language = document.getElementById('cv-lang-input').value.trim();
+      ensureProfileArrays();
+      const g = id => (document.getElementById(id)?.value || '').trim();
+      state.profile.summary = g('cv-summary-input');
+      state.profile.name = g('cv-name-input');
+      state.profile.title = g('cv-title-input');
+      state.profile.location = g('cv-location-input');
+      state.profile.email = g('cv-email-input');
+      state.profile.phone = g('cv-phone-input');
       persistState();
       refreshAll();
-      showToast('Özgeçmiş bilgileriniz kaydedildi ve AI eşleştirme havuzu güncellendi.', 'success');
+      showToast('Özgeçmiş bilgileriniz kaydedildi ve eşleştirme havuzu güncellendi.', 'success');
     }
 
     function addProfileSkill() {
+      ensureProfileArrays();
       const input = document.getElementById('cv-new-skill-input');
       if (!input) return;
       const val = input.value.trim();
@@ -1698,10 +2081,144 @@
     }
 
     function removeProfileSkill(idx) {
+      ensureProfileArrays();
       state.profile.skills.splice(idx, 1);
       persistState();
       refreshAll();
     }
+
+    function uid() { return 'id-' + Math.random().toString(36).slice(2, 9); }
+
+    const DISTRICT_MAP = {
+      'İstanbul': ['Kadıköy','Beşiktaş','Şişli','Üsküdar','Bakırköy','Ataşehir','Sarıyer','Fatih','Beyoğlu','Maltepe','Pendik','Ümraniye','Diğer'],
+      'Ankara': ['Çankaya','Yenimahalle','Keçiören','Mamak','Etimesgut','Sincan','Gölbaşı','Diğer'],
+      'İzmir': ['Konak','Karşıyaka','Bornova','Buca','Bayraklı','Gaziemir','Karabağlar','Alsancak','Çiğli','Diğer'],
+      'Bursa': ['Nilüfer','Osmangazi','Yıldırım','Gemlik','Mudanya','Diğer'],
+      'Antalya': ['Muratpaşa','Kepez','Konyaaltı','Alanya','Manavgat','Diğer'],
+      'Adana': ['Seyhan','Çukurova','Yüreğir','Sarıçam','Diğer'],
+      'Konya': ['Selçuklu','Meram','Karatay','Diğer'],
+      'Gaziantep': ['Şahinbey','Şehitkamil','Diğer'],
+      'Kocaeli': ['İzmit','Gebze','Başiskele','Diğer'],
+      'Mersin': ['Yenişehir','Mezitli','Toroslar','Akdeniz','Diğer'],
+      'Eskişehir': ['Odunpazarı','Tepebaşı','Diğer'],
+      'Trabzon': ['Ortahisar','Akçaabat','Diğer'],
+      'Diğer': ['Diğer']
+    };
+
+    function fillDistricts(citySelectId, districtSelectId) {
+      const city = document.getElementById(citySelectId)?.value || '';
+      const sel = document.getElementById(districtSelectId);
+      if (!sel) return;
+      const list = DISTRICT_MAP[city] || ['Diğer'];
+      sel.innerHTML = '<option value="">Seçiniz</option>' + list.map(d => `<option>${d}</option>`).join('');
+    }
+
+    function fillYearSelects() {
+      const years = [];
+      for (let y = 2030; y >= 1980; y--) years.push(y);
+      ['edu-start','edu-end','proj-year'].forEach(id => {
+        const el = document.getElementById(id);
+        if (!el || el.options.length > 1) return;
+        el.innerHTML = '<option value="">Seçiniz</option>' + years.map(y => `<option value="${y}">${y}</option>`).join('');
+      });
+    }
+
+    function toggleForm(formId) {
+      const el = document.getElementById(formId);
+      if (!el) return;
+      const willShow = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !willShow);
+      if (willShow) fillYearSelects();
+    }
+
+    function g(id) { return (document.getElementById(id)?.value || '').trim(); }
+
+    function submitExperience() {
+      ensureProfileArrays();
+      const role = g('exp-role');
+      if (!role) { showToast('Pozisyon zorunlu.', 'info'); return; }
+      const current = document.getElementById('exp-current')?.checked;
+      state.profile.experiences.unshift({
+        id: uid(), role, org: g('exp-org'), city: g('exp-city'), mode: g('exp-mode'),
+        start: g('exp-start'), end: current ? 'Devam' : g('exp-end'), detail: g('exp-detail')
+      });
+      ['exp-role','exp-org','exp-city','exp-mode','exp-start','exp-end','exp-detail'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      if (document.getElementById('exp-current')) document.getElementById('exp-current').checked = false;
+      toggleForm('exp-form');
+      persistState(); renderProfileTab(); showToast('Deneyim eklendi.', 'success');
+    }
+    function removeExperience(i) { ensureProfileArrays(); state.profile.experiences.splice(i, 1); persistState(); renderProfileTab(); }
+
+    function submitEducation() {
+      ensureProfileArrays();
+      const school = g('edu-school');
+      if (!school) { showToast('Okul / üniversite adı zorunlu.', 'info'); return; }
+      const start = g('edu-start'), end = g('edu-end');
+      const years = start && end ? `${start}–${end}` : (start || end || '');
+      state.profile.education.unshift({
+        id: uid(), school, city: g('edu-city'), district: g('edu-district'),
+        degree: g('edu-degree'), field: g('edu-field'), years, status: g('edu-status'),
+        gpa: g('edu-gpa'), detail: g('edu-detail')
+      });
+      ['edu-school','edu-city','edu-district','edu-degree','edu-field','edu-start','edu-end','edu-status','edu-gpa','edu-detail'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      toggleForm('edu-form');
+      persistState(); renderProfileTab(); showToast('Eğitim eklendi.', 'success');
+    }
+    function removeEducation(i) { ensureProfileArrays(); state.profile.education.splice(i, 1); persistState(); renderProfileTab(); }
+
+    function submitProject() {
+      ensureProfileArrays();
+      const name = g('proj-name');
+      if (!name) { showToast('Proje adı zorunlu.', 'info'); return; }
+      state.profile.projects.unshift({
+        id: uid(), name, year: g('proj-year'), type: g('proj-type'),
+        tech: g('proj-tech'), description: g('proj-desc'), link: g('proj-link')
+      });
+      ['proj-name','proj-year','proj-type','proj-tech','proj-desc','proj-link'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      toggleForm('proj-form');
+      persistState(); renderProfileTab(); showToast('Proje eklendi.', 'success');
+    }
+    function removeProject(i) { ensureProfileArrays(); state.profile.projects.splice(i, 1); persistState(); renderProfileTab(); }
+
+    function submitLanguage() {
+      ensureProfileArrays();
+      const lang = g('lang-name');
+      if (!lang) { showToast('Dil seçin.', 'info'); return; }
+      const level = g('lang-level');
+      const cert = g('lang-cert');
+      state.profile.languages.push({ id: uid(), lang, level: cert ? `${level}${level ? ' • ' : ''}${cert}` : level });
+      ['lang-name','lang-level','lang-cert'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      toggleForm('lang-form');
+      persistState(); renderProfileTab(); showToast('Dil eklendi.', 'success');
+    }
+    function removeLanguage(i) { ensureProfileArrays(); state.profile.languages.splice(i, 1); persistState(); renderProfileTab(); }
+
+    function submitReference() {
+      ensureProfileArrays();
+      const name = g('ref-name');
+      if (!name) { showToast('Referans adı zorunlu.', 'info'); return; }
+      state.profile.references.push({
+        id: uid(), name, title: g('ref-title'), company: g('ref-company'),
+        contact: g('ref-contact'), relation: g('ref-relation')
+      });
+      ['ref-name','ref-title','ref-company','ref-contact','ref-relation'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      toggleForm('ref-form');
+      persistState(); renderProfileTab(); showToast('Referans eklendi.', 'success');
+    }
+    function removeReference(i) { ensureProfileArrays(); state.profile.references.splice(i, 1); persistState(); renderProfileTab(); }
+
+    function submitColleague() {
+      ensureProfileArrays();
+      const name = g('col-name');
+      if (!name) { showToast('İsim zorunlu.', 'info'); return; }
+      state.profile.colleagues.push({
+        id: uid(), name, role: g('col-role'), company: g('col-company'), note: g('col-note')
+      });
+      ['col-name','col-role','col-company','col-note'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
+      toggleForm('col-form');
+      persistState(); renderProfileTab(); showToast('Meslektaş eklendi.', 'success');
+    }
+    function removeColleague(i) { ensureProfileArrays(); state.profile.colleagues.splice(i, 1); persistState(); renderProfileTab(); }
 
     // =========================================================================
     // HIZLI BAŞVURU & AI NİYET MEKTUBU STÜDYOSU (GEMINI API + AKILLI YEDEK)
