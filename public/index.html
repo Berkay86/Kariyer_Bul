@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KariyerBul — Giriş yap</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Figtree','system-ui','sans-serif'],display:['Bricolage Grotesque','Figtree','sans-serif']},colors:{brand:{50:'#f6efff',100:'#ebdcff',200:'#d8bcff',500:'#8b3dff',600:'#7d2ae8',700:'#5a18b6'},mint:{50:'#e8fbfc',100:'#c6f4f6',500:'#00c4cc',600:'#08a3aa',700:'#07838a'}}}}}</script>
+  <link rel="stylesheet" href="/theme.css" />
+  <style>
+    .float-a{animation:fl 7s ease-in-out infinite}.float-b{animation:fl 9s ease-in-out -3s infinite}
+    @keyframes fl{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+  </style>
+</head>
+<body class="min-h-screen font-sans antialiased">
+<main class="min-h-screen grid lg:grid-cols-2">
+
+  <!-- SOL: tasarım tahtası gibi vitrin -->
+  <section class="relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-gradient-to-br from-brand-600 via-brand-500 to-mint-500 text-white">
+    <div class="flex items-center gap-2.5">
+      <div class="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20V10m6 10V4m6 16v-8m4 8H2"/></svg>
+      </div>
+      <span class="font-display text-2xl font-extrabold tracking-tight">KariyerBul</span>
+    </div>
+
+    <div class="relative z-10 max-w-lg">
+      <h1 class="font-display text-5xl xl:text-6xl font-extrabold leading-[1.05]">Veri ve istatistik kariyerini kendi tarzınla tasarla.</h1>
+      <p class="mt-5 text-lg text-white/85 max-w-md">Profilini oluştur, sana uyan ilanları eşleştir ve başvurularını tek yerden yönet.</p>
+    </div>
+
+    <div class="relative h-64 z-10">
+      <div class="float-a absolute left-0 top-2 w-64 -rotate-3 bg-white text-slate-800 rounded-3xl p-4 shadow-2xl" style="--r:-3deg">
+        <div class="flex items-center justify-between"><span class="text-xs font-bold text-brand-700">Veri Analisti</span><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-mint-50 text-mint-700">%94 uyum</span></div>
+        <p class="text-sm font-semibold mt-1">İzmir • Hibrit</p>
+        <div class="mt-3 h-2 rounded-full bg-slate-100"><div class="h-2 w-[94%] rounded-full bg-gradient-to-r from-brand-600 to-mint-500"></div></div>
+      </div>
+      <div class="float-b absolute left-56 top-20 w-60 rotate-2 bg-white/95 text-slate-800 rounded-3xl p-4 shadow-2xl" style="--r:2deg">
+        <p class="text-xs font-bold text-slate-500 mb-2">Yetkinliklerin</p>
+        <div class="flex flex-wrap gap-1.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">SQL</span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-mint-100 text-mint-700">R</span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-100 text-brand-700">Python</span><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Excel VBA</span></div>
+      </div>
+      <div class="float-a absolute left-[27rem] top-0 w-40 rotate-6 bg-amber-300 text-slate-900 rounded-3xl p-4 shadow-2xl" style="--r:6deg">
+        <p class="text-xs font-bold">Başvuru durumu</p><p class="font-display text-xl font-extrabold mt-1">Mülakat</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAĞ: giriş / kayıt -->
+  <section class="flex items-center justify-center p-6 sm:p-12">
+    <div class="w-full max-w-md">
+      <div class="lg:hidden flex items-center gap-2 mb-8"><div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-mint-500"></div><span class="font-display text-xl font-extrabold">KariyerBul</span></div>
+      <h2 id="form-title" class="font-display text-3xl font-extrabold">Tekrar hoş geldin</h2>
+      <p id="form-sub" class="text-slate-500 mt-1.5">Kendi profilinle devam etmek için giriş yap.</p>
+
+      <div class="mt-6 grid grid-cols-2 p-1 rounded-full bg-brand-50 border border-brand-100" role="tablist">
+        <button id="t-login" role="tab" type="button" class="py-2 rounded-full text-sm font-bold transition bg-white text-brand-700 shadow">Giriş yap</button>
+        <button id="t-reg" role="tab" type="button" class="py-2 rounded-full text-sm font-bold transition text-slate-500">Hesap oluştur</button>
+      </div>
+
+      <form id="auth-form" class="mt-6 space-y-4" novalidate>
+        <div id="name-wrap" class="hidden"><label for="name" class="block text-sm font-semibold mb-1.5">Ad soyad</label>
+          <input id="name" autocomplete="name" class="w-full px-4 py-3 border border-slate-200 bg-white outline-none focus:border-brand-500" placeholder="Adın ve soyadın" /></div>
+        <div><label for="email" class="block text-sm font-semibold mb-1.5">E-posta</label>
+          <input id="email" type="email" autocomplete="email" required class="w-full px-4 py-3 border border-slate-200 bg-white outline-none focus:border-brand-500" placeholder="ornek@eposta.com" /></div>
+        <div><label for="password" class="block text-sm font-semibold mb-1.5">Şifre</label>
+          <input id="password" type="password" autocomplete="current-password" required class="w-full px-4 py-3 border border-slate-200 bg-white outline-none focus:border-brand-500" placeholder="En az 8 karakter" /></div>
+        <p id="err" role="alert" aria-live="polite" class="hidden text-sm font-medium text-rose-600 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-2.5"></p>
+        <button id="submit" type="submit" class="w-full py-3.5 rounded-full font-bold text-white bg-gradient-to-r from-brand-600 to-mint-600 shadow-lg shadow-brand-600/30 hover:brightness-110 transition">Giriş yap</button>
+      </form>
+      <p class="text-xs text-slate-400 mt-6">Her hesabın kendi profili, kaydedilen ilanları ve başvuruları vardır.</p>
+    </div>
+  </section>
+</main>
+<script>
+  let mode = 'login';
+  const $ = id => document.getElementById(id);
+  fetch('/api/me').then(r => { if (r.ok) location.href = '/app'; });
+  function setMode(m) {
+    mode = m; const reg = m === 'register';
+    $('name-wrap').classList.toggle('hidden', !reg);
+    $('t-login').className = 'py-2 rounded-full text-sm font-bold transition ' + (reg ? 'text-slate-500' : 'bg-white text-brand-700 shadow');
+    $('t-reg').className = 'py-2 rounded-full text-sm font-bold transition ' + (reg ? 'bg-white text-brand-700 shadow' : 'text-slate-500');
+    $('form-title').textContent = reg ? 'Hesabını oluştur' : 'Tekrar hoş geldin';
+    $('form-sub').textContent = reg ? 'Birkaç saniyede kendi kariyer profilini başlat.' : 'Kendi profilinle devam etmek için giriş yap.';
+    $('submit').textContent = reg ? 'Hesabımı oluştur' : 'Giriş yap';
+    $('password').autocomplete = reg ? 'new-password' : 'current-password';
+    $('err').classList.add('hidden');
+  }
+  $('t-login').onclick = () => setMode('login'); $('t-reg').onclick = () => setMode('register');
+  $('auth-form').addEventListener('submit', async e => {
+    e.preventDefault(); const btn = $('submit'); btn.disabled = true; $('err').classList.add('hidden');
+    try {
+      const res = await fetch('/api/auth/' + mode, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: $('name').value, email: $('email').value, password: $('password').value }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Bir sorun oluştu. Tekrar deneyin.');
+      location.href = '/app';
+    } catch (err) { $('err').textContent = err.message; $('err').classList.remove('hidden'); btn.disabled = false; }
+  });
+</script>
+</body>
+</html>

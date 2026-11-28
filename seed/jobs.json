@@ -1,0 +1,751 @@
+[
+ {
+  "id": "job-01",
+  "title": "Veri Analiz ve Raporlama Uzmanı",
+  "company": "Şahinler Motorlu Araçlar San. ve Tic. A.Ş.",
+  "city": "İzmir",
+  "district": "Bornova",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 1,
+  "postedLabel": "Bugün yayınlandı",
+  "salaryRange": "48.000 ₺ – 58.000 ₺",
+  "education": "İstatistik, Ekonometri veya Endüstri Mühendisliği Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "SQL",
+   "Power BI",
+   "Stok Planlama",
+   "Raporlama",
+   "Fiyatlandırma"
+  ],
+  "benefits": [
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Servis",
+   "Performans Primi"
+  ],
+  "description": "Fiyatlandırma, maliyet, kârlılık ve stok devir analizlerini yürüterek satış, satın alma ve B2B sistemleri arasındaki veri tutarlılığını sağlamak ve üst yönetime karar destek raporları sunmak.",
+  "responsibilities": [
+   "Satış, maliyet ve stok verilerini birleştirerek periyodik kârlılık ve fiyatlandırma analizleri hazırlamak",
+   "B2B ve ERP sistemleri arasındaki veri tutarlılığını düzenli kontrol etmek ve anomalileri raporlamak",
+   "Power BI ve İleri Excel üzerinde dinamik yönetim panelleri kurgulamak"
+  ],
+  "qualifications": [
+   "Üniversitelerin İstatistik, Ekonometri veya ilgili sayısal bölümlerinden mezun",
+   "İleri düzey MS Excel (Pivot, XLOOKUP, Power Query) ve SQL sorgulama bilgisine sahip",
+   "Analitik düşünme, veri doğrulama ve raporlama yetkinliği güçlü"
+  ]
+ },
+ {
+  "id": "job-02",
+  "title": "Planlama Uzman Yardımcısı",
+  "company": "Ege Endüstriyel Tedarik ve Lojistik A.Ş.",
+  "city": "İzmir",
+  "district": "Gaziemir",
+  "workMode": "Hibrit",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Planlama & Operasyon",
+  "daysAgo": 2,
+  "postedLabel": "2 gün önce",
+  "salaryRange": "38.000 ₺ – 45.000 ₺",
+  "education": "İstatistik, İşletme veya Mühendislik Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "Stok Planlama",
+   "Raporlama",
+   "ABC-XYZ Analizi",
+   "VBA"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Tamamlayıcı Sağlık Sigortası"
+  ],
+  "description": "Tedarik zinciri ve haftalık sipariş/stok planlama süreçlerinin yürütülmesi, ABC-XYZ stok sınıflandırma analizleri ve depo-satış birimleri arası operasyonel veri koordinasyonu.",
+  "responsibilities": [
+   "Haftalık talep tahminleri doğrultusunda tedarik ve stok yenileme planlarını oluşturmak",
+   "ABC-XYZ analizleriyle yavaş hareket eden ve kritik stok kalemlerini takip etmek",
+   "Plan-gerçekleşen sapma raporlarını hazırlayarak operasyon toplantılarına sunmak"
+  ],
+  "qualifications": [
+   "Sayısal veya idari bilimler lisans mezunu (İstatistik veya Endüstri Mühendisliği tercih sebebidir)",
+   "MS Excel fonksiyonları ve makro/VBA otomasyon süreçlerine hakim",
+   "Takım çalışmasına yatkın, süreç takibi ve problem çözme becerisi yüksek"
+  ]
+ },
+ {
+  "id": "job-03",
+  "title": "Product Uzman Yardımcısı (Kontrat & Fiyatlandırma)",
+  "company": "Anex Tour Merkez Ofis",
+  "city": "Antalya",
+  "district": "Muratpaşa",
+  "workMode": "Ofisten",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Turizm & Ürün Yönetimi",
+  "daysAgo": 1,
+  "postedLabel": "Bugün yayınlandı",
+  "salaryRange": "40.000 ₺ – 48.000 ₺",
+  "education": "Üniversite Mezunu (Turizm, İstatistik veya Ekonometri)",
+  "skills": [
+   "İleri Excel",
+   "Raporlama",
+   "İngilizce (B2)",
+   "Fiyatlandırma",
+   "Veri Kontrolü"
+  ],
+  "benefits": [
+   "Yemek",
+   "Servis",
+   "Özel Sağlık Sigortası",
+   "Yabancı Dil Tazminatı"
+  ],
+  "description": "Otel kontratlarına ait fiyat tablolarını hazırlayarak sisteme girişini yapmak, sezon içi fiyat revizeleri ile stop-sale ve kontenjan takibini yürüterek yurt dışı partnerlere bilgi aktarımı sağlamak.",
+  "responsibilities": [
+   "Ürünlere ait otel kontratlarının fiyat tablolarını hazırlayıp rezervasyon sistemine eksiksiz işlemek",
+   "Sezon içerisinde gelen SPO ve fiyat revizelerini güncelleyerek yurt dışı partnerlere bildirmek",
+   "Stop-sale, kontenjan takibi ve yurt dışından gelen özel fiyat taleplerini yanıtlamak"
+  ],
+  "qualifications": [
+   "Üniversite mezunu, iyi derecede yazılı ve sözlü İngilizce diline hakim",
+   "İleri Excel tablolarıyla hatasız veri kontrolü ve fiyat hesaplaması yapabilen",
+   "Antalya’da ikamet eden veya ikamet edebilecek"
+  ]
+ },
+ {
+  "id": "job-04",
+  "title": "Raporlama ve Veri Analizi Uzmanı",
+  "company": "Bambi Mobilya ve Yatak Sanayi A.Ş.",
+  "city": "İzmir",
+  "district": "Torbalı",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Raporlama & Bütçe",
+  "daysAgo": 3,
+  "postedLabel": "3 gün önce",
+  "salaryRange": "46.000 ₺ – 56.000 ₺",
+  "education": "İstatistik, Matematik veya Yönetim Bilişim Sistemleri Lisans Mezunu",
+  "skills": [
+   "SQL",
+   "VBA",
+   "İleri Excel",
+   "Power BI",
+   "Raporlama",
+   "Stok Planlama"
+  ],
+  "benefits": [
+   "Servis",
+   "Yemek",
+   "Tamamlayıcı Sağlık Sigortası"
+  ],
+  "description": "Üretim, stok ve bayi satış raporlamalarında SQL sorguları yazmak, Excel VBA makrolarıyla tekrarlayan raporları otomatize etmek ve Power BI veri modellerini yönetmek.",
+  "responsibilities": [
+   "T-SQL sorguları ile ERP veritabanından üretim ve satış veri setlerini çekmek",
+   "Excel VBA ve Power Query kullanarak günlük/haftalık yönetim raporlarını otomatize etmek",
+   "Stok devir hızı ve bayi performans gösterge panellerini güncellemek"
+  ],
+  "qualifications": [
+   "İstatistik, Matematik veya YBS bölümlerinden mezun",
+   "SQL / T-SQL ve Excel VBA konusunda uygulamalı proje veya iş deneyimi bulunan",
+   "Veri görselleştirme ve analitik raporlama yeteneği gelişmiş"
+  ]
+ },
+ {
+  "id": "job-05",
+  "title": "Analiz ve Raporlama Uzmanı",
+  "company": "Warmhaus Isıtma ve Soğutma Sistemleri A.Ş.",
+  "city": "Ankara",
+  "district": "Sincan",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 2,
+  "postedLabel": "2 gün önce",
+  "salaryRange": "50.000 ₺ – 60.000 ₺",
+  "education": "İstatistik, Endüstri Mühendisliği veya Ekonometri Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "Python",
+   "R",
+   "SQL",
+   "Raporlama",
+   "Zaman Serileri"
+  ],
+  "benefits": [
+   "Yemek",
+   "Servis",
+   "Özel Sağlık Sigortası",
+   "Yıllık Prim"
+  ],
+  "description": "Satış ve pazarlama operasyonlarına yönelik istatistiksel analizler gerçekleştirmek, talep tahmin modelleri kurgulamak ve kurumsal raporlama standartlarını oluşturmak.",
+  "responsibilities": [
+   "Geçmiş satış ve servis verileri üzerinde zaman serisi ve trend analizleri yürütmek",
+   "Departman bazlı KPI takip raporlarını standartlaştırmak ve otomatize etmek",
+   "Yönetim karar süreçleri için senaryo analizleri ve özet sunumlar hazırlamak"
+  ],
+  "qualifications": [
+   "İstatistik veya ilgili mühendislik bölümlerinden mezun",
+   "İleri Excel, SQL ve tercihen Python veya R dillerinde veri analizi tecrübesine sahip",
+   "Raporlama disiplini ve sunum becerileri yüksek"
+  ]
+ },
+ {
+  "id": "job-06",
+  "title": "İş Zekası ve Veri Analisti (Power BI & SQL)",
+  "company": "Norm Teknoloji ve Veri Çözümleri",
+  "city": "İzmir",
+  "district": "Konak",
+  "workMode": "Hibrit",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 1,
+  "postedLabel": "Bugün yayınlandı",
+  "salaryRange": "55.000 ₺ – 68.000 ₺",
+  "education": "İstatistik, Bilgisayar veya Endüstri Mühendisliği Lisans/Yüksek Lisans",
+  "skills": [
+   "Power BI",
+   "SQL",
+   "Python",
+   "İleri Excel",
+   "Raporlama"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Eğitim Bütçesi"
+  ],
+  "description": "Kurumsal müşteriler için veri ambarı tablolarından uçtan uca Power BI dashboardları tasarlamak, DAX ölçüleri yazmak ve veri kalitesi kontrollerini gerçekleştirmek.",
+  "responsibilities": [
+   "SQL ve Power BI kullanarak etkileşimli finansal ve operasyonel gösterge panelleri geliştirmek",
+   "Veri kaynakları arasındaki tutarsızlıkları tespit edip ETL dönüşüm kurallarını iyileştirmek",
+   "İş birimleriyle çalışarak KPI tanımlarını dokümante etmek"
+  ],
+  "qualifications": [
+   "İstatistik, YBS veya Mühendislik fakültelerinden mezun",
+   "İleri düzey T-SQL ve Power BI (DAX, Power Query) deneyimine sahip",
+   "Python ile veri temizleme ve otomasyon süreçlerine aşina"
+  ]
+ },
+ {
+  "id": "job-07",
+  "title": "Bütçe ve Finansal Raporlama Uzman Yardımcısı",
+  "company": "Körfez Holding A.Ş.",
+  "city": "İstanbul",
+  "district": "Levent",
+  "workMode": "Hibrit",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Raporlama & Bütçe",
+  "daysAgo": 4,
+  "postedLabel": "4 gün önce",
+  "salaryRange": "47.000 ₺ – 55.000 ₺",
+  "education": "İstatistik, İktisat, İşletme veya Ekonometri Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "VBA",
+   "Power BI",
+   "Raporlama",
+   "SQL"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Ulaşım Desteği"
+  ],
+  "description": "Grup şirketlerinin aylık bütçe-fiili karşılaştırma tablolarını hazırlamak, maliyet merkezi raporlarını konsolide etmek ve yönetim kurulu sunumlarına veri desteği sağlamak.",
+  "responsibilities": [
+   "Aylık bütçe gerçekleşme sapma analizlerini İleri Excel modellerinde hazırlamak",
+   "VBA makrolarıyla grup şirketlerinden gelen veri şablonlarını konsolide etmek",
+   "Nakit akışı ve kârlılık raporlarının zamanında yayınlanmasını sağlamak"
+  ],
+  "qualifications": [
+   "Üniversitelerin İstatistik, Ekonometri veya İİBF bölümlerinden mezun",
+   "İleri Excel (Pivot, çok boyutlu formüller, makro) kullanımında yetkin",
+   "Dikkatli, sonuç odaklı ve takım çalışmasına uyumlu"
+  ]
+ },
+ {
+  "id": "job-08",
+  "title": "Veri Bilimci / İstatistiksel Modelleme Uzmanı",
+  "company": "Anadolu Analitik & Karar Sistemleri",
+  "city": "İstanbul",
+  "district": "Ataşehir",
+  "workMode": "Uzaktan",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 2,
+  "postedLabel": "2 gün önce",
+  "salaryRange": "62.000 ₺ – 78.000 ₺",
+  "education": "İstatistik veya Veri Bilimi Yüksek Lisans / Lisans Mezunu",
+  "skills": [
+   "Python",
+   "R",
+   "Zaman Serileri",
+   "SQL",
+   "İstatistik"
+  ],
+  "benefits": [
+   "Tam Uzaktan Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Ekipman Desteği"
+  ],
+  "description": "Büyük ölçekli zaman serisi ve müşteri davranış verileri üzerinde tahmin modelleri, anomali tespiti ve istatistiksel hipotez testleri geliştirmek.",
+  "responsibilities": [
+   "Python ve R ortamlarında zaman serisi öngörü ve regresyon modelleri kurgulamak",
+   "Uç değer ve sapma analizleriyle erken uyarı algoritmaları tasarlamak",
+   "Model performans metriklerini teknik ve iş ekiplerine raporlamak"
+  ],
+  "qualifications": [
+   "İstatistik lisans mezunu veya yüksek lisans öğrencisi/mezunu",
+   "Python (pandas, statsmodels, scikit-learn) ve R dillerine hakim",
+   "Zaman serileri analizi ve dayanıklı istatistik yöntemleri konusunda bilgi sahibi"
+  ]
+ },
+ {
+  "id": "job-09",
+  "title": "Bilgi İşlem ve Raporlama Uzmanı",
+  "company": "Batı Grup Sanayi ve Ticaret A.Ş.",
+  "city": "İzmir",
+  "district": "Kemalpaşa",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Yazılım & Otomasyon",
+  "daysAgo": 3,
+  "postedLabel": "3 gün önce",
+  "salaryRange": "45.000 ₺ – 54.000 ₺",
+  "education": "İstatistik, YBS veya Bilgisayar Programcılığı/Mühendisliği",
+  "skills": [
+   "VBA",
+   "SQL",
+   "İleri Excel",
+   "Power BI",
+   "Raporlama"
+  ],
+  "benefits": [
+   "Servis",
+   "Yemek",
+   "Tamamlayıcı Sağlık Sigortası"
+  ],
+  "description": "Departmanlar arası veri entegrasyonunu sağlamak, Excel VBA ve SQL tabanlı iç operasyon takip araçları geliştirmek ve yönetim raporlama altyapısını sürdürmek.",
+  "responsibilities": [
+   "Excel VBA UserForm arayüzleri ve SQL bağlantılı raporlama araçları geliştirmek",
+   "Üretim ve sevkiyat verilerinin ERP sisteminde doğru akışını kontrol etmek",
+   "Kullanıcı taleplerine göre özel sorgu ve özet tablolar hazırlamak"
+  ],
+  "qualifications": [
+   "SQL ve Excel VBA otomasyonu konusunda pratik deneyime sahip",
+   "Analitik problem çözme ve dokümantasyon becerisi gelişmiş",
+   "İzmir Kemalpaşa veya Bornova güzergahında ulaşım sorunu olmayan"
+  ]
+ },
+ {
+  "id": "job-10",
+  "title": "Veri Giriş ve Kontrat Kontrol Uzmanı",
+  "company": "Bentour Reisen Turistik Hizmetler A.Ş.",
+  "city": "Antalya",
+  "district": "Konyaaltı",
+  "workMode": "Ofisten",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Turizm & Ürün Yönetimi",
+  "daysAgo": 5,
+  "postedLabel": "5 gün önce",
+  "salaryRange": "36.000 ₺ – 43.000 ₺",
+  "education": "Ön Lisans veya Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "Raporlama",
+   "Veri Kontrolü",
+   "İngilizce (B2)"
+  ],
+  "benefits": [
+   "Yemek",
+   "Servis",
+   "Özel Sağlık Sigortası"
+  ],
+  "description": "Tur operatörlüğü operasyonlarında otel fiyat kontratlarının, aksiyonların ve kontenjan güncellemelerinin sisteme hatasız işlenmesi ve dönemsel kontrol raporlarının hazırlanması.",
+  "responsibilities": [
+   "Gelen kontrat ve erken rezervasyon aksiyonlarını sistemsel fiyat tablolarına aktarmak",
+   "Fiyat tutarsızlıklarını çapraz Excel kontrolleriyle tespit edip düzeltmek",
+   "Operasyon ekibine haftalık veri girişi ve kontenjan özet raporu sunmak"
+  ],
+  "qualifications": [
+   "MS Excel programını etkin kullanabilen ve yüksek veri doğruluğuyla çalışan",
+   "İngilizce veya Almanca doküman okuyabilen",
+   "Antalya’da ikamet eden"
+  ]
+ },
+ {
+  "id": "job-11",
+  "title": "Veri Analizi Görevlisi",
+  "company": "Sezin Tıbbi Görüntüleme ve Kalp Merkezi",
+  "city": "Konya",
+  "district": "Selçuklu",
+  "workMode": "Ofisten",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 4,
+  "postedLabel": "4 gün önce",
+  "salaryRange": "37.000 ₺ – 44.000 ₺",
+  "education": "İstatistik Lisans Mezunu veya Yüksek Lisans Öğrencisi",
+  "skills": [
+   "İleri Excel",
+   "Power BI",
+   "SPSS",
+   "Raporlama",
+   "SQL"
+  ],
+  "benefits": [
+   "Yemek",
+   "Özel Sağlık Sigortası"
+  ],
+  "description": "Sağlık operasyonlarına ait hasta yoğunluğu, randevu verimliliği ve hizmet kalitesi verilerini analiz ederek aylık operasyonel raporlar ve Power BI panelleri hazırlamak.",
+  "responsibilities": [
+   "Hizmet birimi verilerindeki tutarsızlıkları tespit etmek ve veri temizliği yapmak",
+   "İleri Excel ve Power BI ile aylık performans göstergelerini raporlamak",
+   "İstatistiksel dağılım ve yoğunluk analizleriyle kapasite planlamasına destek vermek"
+  ],
+  "qualifications": [
+   "İstatistik lisans mezunu veya yüksek lisans eğitimine devam eden",
+   "İleri düzey Excel, Power BI / Power Query ve SPSS bilgisine sahip",
+   "Detay odaklı ve düzenli raporlama alışkanlığı bulunan"
+  ]
+ },
+ {
+  "id": "job-12",
+  "title": "Talep ve Stok Planlama Analisti",
+  "company": "Marmara Hızlı Tüketim ve Perakende A.Ş.",
+  "city": "İstanbul",
+  "district": "Ümraniye",
+  "workMode": "Hibrit",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Planlama & Operasyon",
+  "daysAgo": 1,
+  "postedLabel": "Bugün yayınlandı",
+  "salaryRange": "52.000 ₺ – 62.000 ₺",
+  "education": "Endüstri Mühendisliği, İstatistik veya İşletme Lisans Mezunu",
+  "skills": [
+   "Stok Planlama",
+   "İleri Excel",
+   "Python",
+   "Zaman Serileri",
+   "SQL"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Prim"
+  ],
+  "description": "Bölge depoları ve mağaza kanalları için talep tahmini modelleri oluşturmak, emniyet stoğu seviyelerini optimize etmek ve tedarik planlama KPI’larını yönetmek.",
+  "responsibilities": [
+   "Zaman serisi yöntemleri ve İleri Excel/Python araçlarıyla SKU bazlı talep tahmini yapmak",
+   "ABC-XYZ segmentasyonuna göre emniyet stoğu ve yeniden sipariş noktalarını güncellemek",
+   "Stok devir hızı ve bulunurluk oranlarını haftalık raporlamak"
+  ],
+  "qualifications": [
+   "İstatistik veya Endüstri Mühendisliği mezunu",
+   "Stok planlama, talep tahmini ve İleri Excel / SQL konularında deneyimli",
+   "Analitik ve sonuç odaklı iletişim becerilerine sahip"
+  ]
+ },
+ {
+  "id": "job-13",
+  "title": "Excel VBA ve Süreç Otomasyonu Uzmanı",
+  "company": "Ege Finansal Çözümler ve Danışmanlık",
+  "city": "İzmir",
+  "district": "Bayraklı",
+  "workMode": "Uzaktan",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Yazılım & Otomasyon",
+  "daysAgo": 2,
+  "postedLabel": "2 gün önce",
+  "salaryRange": "44.000 ₺ – 52.000 ₺",
+  "education": "İstatistik, YBS, Matematik veya Mühendislik Lisans Mezunu",
+  "skills": [
+   "VBA",
+   "İleri Excel",
+   "SQL",
+   "Python",
+   "Raporlama"
+  ],
+  "benefits": [
+   "Tam Uzaktan Çalışma",
+   "Yemek Kartı",
+   "Esnek Çalışma Saatleri"
+  ],
+  "description": "Finans ve operasyon ekiplerinin manuel yürüttüğü Excel raporlama, veri birleştirme ve takip süreçlerini VBA UserForm mimarisi ve Python betikleriyle otomatize etmek.",
+  "responsibilities": [
+   "Kapalı Excel dosyalarından veri çeken ve konsolide eden VBA makroları geliştirmek",
+   "Kullanıcı dostu UserForm arayüzleri ile veri giriş hatalarını en aza indirmek",
+   "SQL veritabanı ile Excel rapor şablonları arasında otomatik veri bağlantısı kurmak"
+  ],
+  "qualifications": [
+   "Excel VBA, makro programlama ve ileri formül mimarisine üst düzeyde hakim",
+   "SQL ve Python temel otomasyon bilgisine sahip",
+   "Kullanıcı ihtiyaçlarını anlayıp hızlı prototip üretebilen"
+  ]
+ },
+ {
+  "id": "job-14",
+  "title": "Araştırma ve Veri Analizi Uzman Yardımcısı",
+  "company": "Başkent Politika ve Kalkınma Araştırmaları Merkezi",
+  "city": "Ankara",
+  "district": "Çankaya",
+  "workMode": "Hibrit",
+  "experienceLevel": "Yeni Mezun / Stajyer",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 3,
+  "postedLabel": "3 gün önce",
+  "salaryRange": "36.000 ₺ – 42.000 ₺",
+  "education": "İstatistik, Sosyoloji (Nicel) veya Ekonometri Lisans/Yüksek Lisans",
+  "skills": [
+   "SPSS",
+   "R",
+   "İleri Excel",
+   "Raporlama",
+   "İstatistik"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Akademik Yayın Desteği"
+  ],
+  "description": "Çok paydaşlı saha araştırmaları ve bölgesel kalkınma projelerinde anket veri temizliği, istatistiksel hipotez testleri ve bulgu raporlarının hazırlanması.",
+  "responsibilities": [
+   "Saha anketlerinden gelen ham verilerin tutarlılık ve uç değer kontrollerini yapmak",
+   "SPSS ve R kullanarak çapraz tablolar, regresyon ve parametrik olmayan testler uygulamak",
+   "Proje paydaşları için yönetici özeti ve grafiksel sunumlar hazırlamak"
+  ],
+  "qualifications": [
+   "İstatistik veya Ekonometri bölümü mezunu ya da yüksek lisans öğrencisi",
+   "SPSS, R ve İleri Excel araçlarını aktif kullanabilen",
+   "Yazılı raporlama dili güçlü ve titiz"
+  ]
+ },
+ {
+  "id": "job-15",
+  "title": "Gelir Yönetimi ve Fiyatlandırma Analisti",
+  "company": "Akdeniz Resort & Otelcilik Grubu",
+  "city": "Antalya",
+  "district": "Belek",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Turizm & Ürün Yönetimi",
+  "daysAgo": 6,
+  "postedLabel": "6 gün önce",
+  "salaryRange": "48.000 ₺ – 58.000 ₺",
+  "education": "İstatistik, Turizm İşletmeciliği veya Ekonometri Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "Fiyatlandırma",
+   "Raporlama",
+   "Zaman Serileri",
+   "Power BI"
+  ],
+  "benefits": [
+   "Lojman / Servis",
+   "Yemek",
+   "Özel Sağlık Sigortası",
+   "Sezon Primi"
+  ],
+  "description": "Doluluk tahminleri, rakip fiyat analizleri ve kanal bazlı rezervasyon trendlerini modelleyerek dinamik oda fiyatlandırma ve kontenjan stratejilerine yön vermek.",
+  "responsibilities": [
+   "Geçmiş doluluk ve rezervasyon hızı verileriyle talep tahmin modelleri oluşturmak",
+   "Acente kontratları ve online kanallar için fiyat revize önerileri sunmak",
+   "Haftalık gelir ve RevPAR performans panellerini yönetime raporlamak"
+  ],
+  "qualifications": [
+   "Sayısal analiz yeteneği güçlü, İleri Excel ve veri görselleştirme araçlarına hakim",
+   "İyi seviyede İngilizce bilen",
+   "Antalya bölgesinde ikamet eden"
+  ]
+ },
+ {
+  "id": "job-16",
+  "title": "Operasyonel Mükemmellik ve Süreç Analisti",
+  "company": "İzmir Liman ve Lojistik Operasyonları A.Ş.",
+  "city": "İzmir",
+  "district": "Alsancak",
+  "workMode": "Ofisten",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Planlama & Operasyon",
+  "daysAgo": 7,
+  "postedLabel": "1 hafta önce",
+  "salaryRange": "49.000 ₺ – 57.000 ₺",
+  "education": "Endüstri Mühendisliği veya İstatistik Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "SQL",
+   "Power BI",
+   "Raporlama",
+   "VBA"
+  ],
+  "benefits": [
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Servis"
+  ],
+  "description": "Operasyonel iş akışlarının süre ve verimlilik analizlerini yapmak, darboğazları istatistiksel göstergelerle tespit etmek ve süreç iyileştirme raporları üretmek.",
+  "responsibilities": [
+   "Operasyon süre verilerini SQL ve Excel ile analiz ederek KPI sapmalarını belirlemek",
+   "Süreç performans panellerini Power BI üzerinde canlı tutmak",
+   "Birim yöneticileriyle birlikte standart iş akışı dokümanlarını güncellemek"
+  ],
+  "qualifications": [
+   "İstatistik veya Endüstri Mühendisliği mezunu",
+   "Veri analizi, süreç ölçümleme ve İleri Excel konusunda deneyimli",
+   "İletişimi güçlü ve analitik çözüm üretebilen"
+  ]
+ },
+ {
+  "id": "job-17",
+  "title": "Finansal Veri ve KPI Raporlama Uzmanı",
+  "company": "Teknokent Yazılım ve SaaS A.Ş.",
+  "city": "Ankara",
+  "district": "ODTÜ Teknokent",
+  "workMode": "Uzaktan",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Raporlama & Bütçe",
+  "daysAgo": 5,
+  "postedLabel": "5 gün önce",
+  "salaryRange": "54.000 ₺ – 66.000 ₺",
+  "education": "İstatistik, Ekonometri, İktisat veya Mühendislik Lisans Mezunu",
+  "skills": [
+   "SQL",
+   "Power BI",
+   "Python",
+   "İleri Excel",
+   "Raporlama"
+  ],
+  "benefits": [
+   "Tam Uzaktan Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası"
+  ],
+  "description": "SaaS abonelik metrikleri (MRR, Churn, LTV), kohort analizleri ve aylık gelir-gider raporlarını otomatik veri boru hatlarıyla üretmek.",
+  "responsibilities": [
+   "Kullanıcı elde tutma (cohort) ve abonelik yenileme oranlarını SQL ve Python ile analiz etmek",
+   "Yatırımcı ve yönetim kurulu sunumları için Power BI finansal raporlarını hazırlamak",
+   "Bütçe tahmin modelleri ile gerçekleşen gelir verilerini karşılaştırmak"
+  ],
+  "qualifications": [
+   "İstatistik, Ekonometri veya ilgili sayısal alanlardan mezun",
+   "SQL ve Power BI deneyimine sahip, Python ile veri analizine aşina",
+   "İngilizce teknik raporlama yapabilen"
+  ]
+ },
+ {
+  "id": "job-18",
+  "title": "İstatistikçi / Karar Destek Uzmanı",
+  "company": "Avrasya Sigorta ve Aktüerya Hizmetleri",
+  "city": "İstanbul",
+  "district": "Maslak",
+  "workMode": "Hibrit",
+  "experienceLevel": "2-5 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 8,
+  "postedLabel": "8 gün önce",
+  "salaryRange": "58.000 ₺ – 70.000 ₺",
+  "education": "İstatistik veya Aktüerya Bilimleri Lisans/Yüksek Lisans Mezunu",
+  "skills": [
+   "R",
+   "Python",
+   "SQL",
+   "İstatistik",
+   "İleri Excel"
+  ],
+  "benefits": [
+   "Hibrit Çalışma",
+   "Yemek Kartı",
+   "Özel Sağlık Sigortası",
+   "Bireysel Emeklilik"
+  ],
+  "description": "Hasar frekansı, risk segmentasyonu ve tarife fiyatlandırma çalışmalarında istatistiksel modelleme ve genelleştirilmiş doğrusal modeller (GLM) uygulamak.",
+  "responsibilities": [
+   "R ve Python kullanarak hasar şiddeti ve frekans dağılımlarını modellemek",
+   "Portföy kârlılık analizlerini SQL ve İleri Excel ortamında raporlamak",
+   "Aktüerya ve ürün geliştirme ekiplerine analitik karar desteği sunmak"
+  ],
+  "qualifications": [
+   "İstatistik veya Aktüerya bölümlerinden mezun",
+   "R, Python ve SQL araçlarını etkin kullanabilen",
+   "İstatistiksel modelleme ve olasılık dağılımları konusunda güçlü temele sahip"
+  ]
+ },
+ {
+  "id": "job-19",
+  "title": "Üretim ve Malzeme Planlama Uzman Yardımcısı",
+  "company": "Aegean Makine ve Otomasyon Sanayi",
+  "city": "İzmir",
+  "district": "Çiğli",
+  "workMode": "Ofisten",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Planlama & Operasyon",
+  "daysAgo": 6,
+  "postedLabel": "6 gün önce",
+  "salaryRange": "39.000 ₺ – 46.000 ₺",
+  "education": "Endüstri Mühendisliği veya İstatistik Lisans Mezunu",
+  "skills": [
+   "İleri Excel",
+   "Stok Planlama",
+   "Raporlama",
+   "VBA"
+  ],
+  "benefits": [
+   "Servis",
+   "Yemek",
+   "Tamamlayıcı Sağlık Sigortası"
+  ],
+  "description": "Üretim iş emirlerinin malzeme ihtiyaç planlamasını (MRP) takip etmek, kritik hammadde stok seviyelerini kontrol etmek ve haftalık üretim gerçekleşme raporlarını hazırlamak.",
+  "responsibilities": [
+   "ERP üzerinden malzeme ihtiyaç ve stok karşılama analizlerini günlük takip etmek",
+   "İleri Excel tablolarıyla tedarikçi teslimat performansını raporlamak",
+   "Üretim ve depo ekipleri arasında malzeme akış koordinasyonu sağlamak"
+  ],
+  "qualifications": [
+   "İstatistik veya Endüstri Mühendisliği lisans mezunu",
+   "MS Excel (Pivot Tablo, XLOOKUP, makro) becerisi yüksek",
+   "İzmir Çiğli / Karşıyaka / Bornova bölgesinde ikamet eden"
+  ]
+ },
+ {
+  "id": "job-20",
+  "title": "Pazar Araştırmaları ve Veri Analizi Uzmanı",
+  "company": "Dijital İçgörü ve Veri Danışmanlığı",
+  "city": "İstanbul",
+  "district": "Şişli",
+  "workMode": "Uzaktan",
+  "experienceLevel": "0-2 Yıl",
+  "department": "Veri Analizi & İstatistik",
+  "daysAgo": 9,
+  "postedLabel": "9 gün önce",
+  "salaryRange": "43.000 ₺ – 51.000 ₺",
+  "education": "İstatistik, Ekonometri veya İşletme Lisans Mezunu",
+  "skills": [
+   "SPSS",
+   "İleri Excel",
+   "Power BI",
+   "R",
+   "Raporlama"
+  ],
+  "benefits": [
+   "Tam Uzaktan Çalışma",
+   "Yemek Kartı",
+   "Esnek Saatler"
+  ],
+  "description": "Tüketici eğilimleri ve marka algısı araştırmalarının nicel veri analizlerini yürütmek, istatistiksel anlamlılık testleri uygulamak ve müşteri sunumlarını hazırlamak.",
+  "responsibilities": [
+   "SPSS ve R üzerinde çok değişkenli analizler ve anlamlılık testleri gerçekleştirmek",
+   "Ham araştırma verilerini temizleyip Power BI ve Excel grafiklerine dönüştürmek",
+   "Araştırma bulgularından aksiyona dönük özet içgörüler çıkarmak"
+  ],
+  "qualifications": [
+   "İstatistik veya Ekonometri mezunu",
+   "SPSS, İleri Excel ve veri görselleştirme araçlarına hakim",
+   "Analitik hikâyeleştirme ve sunum becerisi güçlü"
+  ]
+ }
+]

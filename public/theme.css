@@ -1,0 +1,18 @@
+/* KariyerBul — Canva tarzı tema: mor→turkuaz, yuvarlak köşeler, canlı ama sakin yüzeyler */
+:root { --kb-purple:#7d2ae8; --kb-teal:#00c4cc; --kb-ink:#1b1230; }
+body { font-family:'Figtree',system-ui,sans-serif; color:var(--kb-ink);
+  background: radial-gradient(900px 480px at 8% -10%, #efe3ff 0%, transparent 60%),
+              radial-gradient(800px 420px at 100% 0%, #d9f8fa 0%, transparent 55%), #faf8ff; background-attachment: fixed; }
+h1,h2,h3 { font-family:'Bricolage Grotesque','Figtree',sans-serif; letter-spacing:-.01em; }
+header.sticky { background:rgba(255,255,255,.82)!important; border-bottom:0!important; box-shadow:0 6px 24px -12px rgba(125,42,232,.25); backdrop-filter:blur(14px); }
+nav[aria-label="Ana sekmeler"] { border-radius:9999px; background:#f1eafc; border-color:#e6d9fb; }
+nav[aria-label="Ana sekmeler"] button { border-radius:9999px; }
+.rounded-2xl { border-radius:22px; }
+.shadow-soft { box-shadow:0 1px 2px rgba(27,18,48,.04), 0 10px 30px -14px rgba(125,42,232,.20); border-color:#efe8fb!important; transition:box-shadow .2s, transform .2s; }
+.shadow-soft:hover { box-shadow:0 14px 36px -14px rgba(125,42,232,.32); }
+button.bg-brand-600, button.bg-mint-600, button[class*="from-brand"] { border-radius:9999px; font-weight:700; box-shadow:0 6px 16px -6px rgba(125,42,232,.55); }
+button.bg-brand-600:hover, button.bg-mint-600:hover, button[class*="from-brand"]:hover { transform:translateY(-1px); }
+input, select, textarea { border-radius:14px!important; }
+input:focus, select:focus, textarea:focus, button:focus-visible { outline:2px solid rgba(125,42,232,.45)!important; outline-offset:1px; }
+::-webkit-scrollbar-track { background:#f3ecff; } ::-webkit-scrollbar-thumb { background:#cdb4f7; } ::-webkit-scrollbar-thumb:hover { background:#a97ff0; }
+@media (prefers-reduced-motion: reduce) { * { transition:none!important; animation:none!important; } }
