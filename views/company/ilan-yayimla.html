@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlan Yayımla — KariyerBul Şirket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["Figtree","system-ui","sans-serif"],display:["Bricolage Grotesque","Figtree","sans-serif"]},colors:{brand:{50:"#f6efff",100:"#ebdcff",200:"#d8bcff",500:"#8b3dff",600:"#7d2ae8",700:"#5a18b6"},mint:{50:"#e8fbfc",100:"#c6f4f6",500:"#00c4cc",600:"#08a3aa",700:"#07838a"}}}}}</script>
+  <link rel="stylesheet" href="/company.css" />
+</head>
+<body class="antialiased" data-company="{{COMPANY}}" data-initials="{{INITIALS}}">
+<script src="/company.js"></script>
+<script>
+const editId = new URLSearchParams(location.search).get('duzenle');
+const main = KB.init('/company/ilan-yayimla', 'bg-gradient-to-br from-mint-600 via-mint-500 to-brand-500', editId ? 'İlanı düzenle' : 'Yeni ilan yayımla', 'Adımları doldur, sağdaki önizlemede adayların göreceği kartı canlı izle.', '');
+const $ = KB.$, esc = KB.esc;
+const dep = ['Veri Analizi & İstatistik','Yazılım & Otomasyon','Raporlama & Bütçe','Planlama & Operasyon','Turizm & Ürün Yönetimi','Satış & Pazarlama','İnsan Kaynakları','Finans & Muhasebe','Mühendislik','Tasarım','Diğer'];
+const L = (id, t, h = '') => `<label class="lbl" for="${id}">${t}</label>`;
+main.innerHTML = `
+<div class="grid lg:grid-cols-[1fr_360px] gap-5 items-start">
+ <form id="f" class="space-y-5" novalidate>
+  <section class="card p-6"><h2 class="font-display text-xl font-extrabold mb-4"><span class="chip bg-brand-100 text-brand-700 mr-2">1</span>Temel bilgiler</h2>
+   <div class="space-y-4">
+    <div>${L('title', 'İlan başlığı *')}<input id="title" class="inp" maxlength="140" placeholder="Örn: Veri Analiz ve Raporlama Uzmanı" /></div>
+    <div class="grid sm:grid-cols-2 gap-4">
+     <div>${L('department', 'Departman')}<select id="department" class="inp">${dep.map(d => `<option>${d}</option>`).join('')}</select></div>
+     <div>${L('experienceLevel', 'Deneyim seviyesi')}<select id="experienceLevel" class="inp"><option>Yeni Mezun / Stajyer</option><option selected>0-2 Yıl</option><option>2-5 Yıl</option><option>5+ Yıl</option></select></div>
+    </div></div></section>
+  <section class="card p-6"><h2 class="font-display text-xl font-extrabold mb-4"><span class="chip bg-mint-100 text-mint-700 mr-2">2</span>Konum ve çalışma şekli</h2>
+   <div class="grid sm:grid-cols-3 gap-4">
+    <div>${L('city', 'Şehir *')}<input id="city" class="inp" placeholder="İzmir" /></div>
+    <div>${L('district', 'İlçe')}<input id="district" class="inp" placeholder="Bornova" /></div>
+    <div>${L('workMode', 'Çalışma şekli')}<select id="workMode" class="inp"><option>Ofisten</option><option>Hibrit</option><option>Uzaktan</option></select></div>
+   </div></section>
+  <section class="card p-6"><h2 class="font-display text-xl font-extrabold mb-4"><span class="chip bg-amber-100 text-amber-800 mr-2">3</span>Maaş ve eğitim</h2>
+   <div class="grid sm:grid-cols-2 gap-4">
+    <div>${L('salaryRange', 'Maaş aralığı')}<input id="salaryRange" class="inp" placeholder="48.000 ₺ – 58.000 ₺" /></div>
+    <div>${L('education', 'Eğitim şartı')}<input id="education" class="inp" placeholder="İstatistik veya Endüstri Mühendisliği Lisans" /></div>
+   </div></section>
+  <section class="card p-6"><h2 class="font-display text-xl font-extrabold mb-4"><span class="chip bg-pink-100 text-pink-700 mr-2">4</span>İş tanımı</h2>
+   <div class="space-y-4">
+    <div>${L('description', 'Pozisyon özeti * (en az 30 karakter)')}<textarea id="description" rows="4" class="inp" placeholder="Bu rol ne yapar, ekibe nasıl katkı sağlar?"></textarea></div>
+    <div>${L('responsibilities', 'Sorumluluklar (her satıra bir madde)')}<textarea id="responsibilities" rows="4" class="inp"></textarea></div>
+    <div>${L('qualifications', 'Aranan nitelikler (her satıra bir madde)')}<textarea id="qualifications" rows="4" class="inp"></textarea></div>
+   </div></section>
+  <section class="card p-6"><h2 class="font-display text-xl font-extrabold mb-4"><span class="chip bg-sky-100 text-sky-800 mr-2">5</span>Yetkinlikler ve yan haklar</h2>
+   <div class="space-y-5">
+    <div>${L('skillIn', 'Yetkinlikler (yaz, Enter ile ekle)')}<input id="skillIn" class="inp" placeholder="SQL, Power BI, Python..." /><div id="skills" class="flex flex-wrap gap-2 mt-2"></div></div>
+    <div>${L('benIn', 'Yan haklar')}<div id="benPick" class="flex flex-wrap gap-2"></div><input id="benIn" class="inp mt-3" placeholder="Başka bir yan hak yaz, Enter" /></div>
+   </div></section>
+  <p id="err" role="alert" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3"></p>
+  <div class="flex flex-wrap gap-3 sticky bottom-4 card p-3 justify-end z-10">
+   <button type="button" id="draft" class="btn btn-ghost">Taslak olarak kaydet</button>
+   <button type="submit" id="pub" class="btn btn-primary">${editId ? 'Değişiklikleri yayımla' : '🚀 İlanı yayımla'}</button>
+  </div>
+ </form>
+ <aside class="lg:sticky lg:top-6"><p class="text-xs font-bold text-slate-400 mb-2 tracking-wide">ADAYLARIN GÖRECEĞİ KART</p>
+  <div class="card p-5"><div class="flex justify-between items-start gap-2"><div><div id="pv-t" class="font-display text-xl font-extrabold leading-tight">İlan başlığı</div><div class="text-sm text-slate-500 font-semibold mt-1">${esc(document.body.dataset.company)}</div></div><span class="chip bg-mint-100 text-mint-700">Yeni</span></div>
+   <div id="pv-m" class="flex flex-wrap gap-2 mt-3"></div><p id="pv-d" class="text-sm text-slate-600 mt-3 line-clamp-4"></p>
+   <div id="pv-s" class="flex flex-wrap gap-1.5 mt-3"></div><div id="pv-sal" class="mt-4 font-extrabold text-brand-700"></div></div>
+ </aside>
+</div>`;
+const state = { skills: [], benefits: [] };
+const BEN = ['Yemek Kartı','Özel Sağlık Sigortası','Servis','Performans Primi','Esnek Saat','Eğitim Desteği'];
+const lines = id => $('#' + id).value.split('\n').map(s => s.trim()).filter(Boolean);
+function renderTags() {
+  $('#skills').innerHTML = state.skills.map((s, i) => `<span class="chip bg-brand-100 text-brand-700">${esc(s)} <button type="button" data-s="${i}" aria-label="Kaldır">✕</button></span>`).join('');
+  const all = [...new Set([...BEN, ...state.benefits])];
+  $('#benPick').innerHTML = all.map(b => `<button type="button" data-b="${esc(b)}" class="chip border-2 ${state.benefits.includes(b) ? 'bg-mint-500 border-mint-500 text-white' : 'border-[#e7ddfa] text-slate-600 hover:border-mint-500'}">${esc(b)}</button>`).join('');
+  preview();
+}
+function preview() {
+  $('#pv-t').textContent = $('#title').value || 'İlan başlığı';
+  $('#pv-m').innerHTML = [[$('#city').value && $('#city').value + ($('#district').value ? ' / ' + $('#district').value : ''), 'bg-slate-100 text-slate-700'], [$('#workMode').value, 'bg-brand-50 text-brand-700'], [$('#experienceLevel').value, 'bg-amber-50 text-amber-800']].filter(x => x[0]).map(([t, c]) => `<span class="chip ${c}">${esc(t)}</span>`).join('');
+  $('#pv-d').textContent = $('#description').value || 'Pozisyon özeti burada görünecek.';
+  $('#pv-s').innerHTML = state.skills.slice(0, 6).map(s => `<span class="chip bg-mint-50 text-mint-700">${esc(s)}</span>`).join('');
+  $('#pv-sal').textContent = $('#salaryRange').value;
+}
+document.addEventListener('input', e => { if (e.target.closest('#f')) preview(); });
+$('#skillIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.value.split(',').map(s => s.trim()).filter(Boolean).forEach(s => !state.skills.includes(s) && state.skills.push(s)); e.target.value = ''; renderTags(); } });
+$('#benIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const v = e.target.value.trim(); if (v && !state.benefits.includes(v)) state.benefits.push(v); e.target.value = ''; renderTags(); } });
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-s]'); if (s) { state.skills.splice(+s.dataset.s, 1); renderTags(); }
+  const b = e.target.closest('[data-b]'); if (b) { const v = b.dataset.b, i = state.benefits.indexOf(v); i >= 0 ? state.benefits.splice(i, 1) : state.benefits.push(v); renderTags(); }
+});
+function collect(status) {
+  const g = id => $('#' + id).value.trim();
+  return { title: g('title'), department: g('department'), experienceLevel: g('experienceLevel'), city: g('city'), district: g('district'), workMode: g('workMode'), salaryRange: g('salaryRange'), education: g('education'), description: g('description'), responsibilities: lines('responsibilities'), qualifications: lines('qualifications'), skills: state.skills, benefits: state.benefits, status };
+}
+async function save(status) {
+  $('#err').classList.add('hidden');
+  const btns = [$('#draft'), $('#pub')]; btns.forEach(b => b.disabled = true);
+  try {
+    await KB.api(editId ? '/api/company/jobs/' + editId : '/api/company/jobs', editId ? 'PUT' : 'POST', collect(status));
+    KB.toast(status === 'Yayında' ? 'İlan yayımlandı 🎉' : 'Taslak kaydedildi');
+    setTimeout(() => location.href = '/company/ilanlarim', 700);
+  } catch (e) { $('#err').textContent = e.message; $('#err').classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); btns.forEach(b => b.disabled = false); }
+}
+$('#f').addEventListener('submit', e => { e.preventDefault(); save('Yayında'); });
+$('#draft').onclick = () => save('Taslak');
+if (editId) KB.api('/api/company/jobs/' + editId).then(j => {
+  ['title','department','experienceLevel','city','district','workMode','salaryRange','education','description'].forEach(k => { $('#' + k).value = j[k] || ''; });
+  $('#responsibilities').value = (j.responsibilities || []).join('\n'); $('#qualifications').value = (j.qualifications || []).join('\n');
+  state.skills = j.skills || []; state.benefits = j.benefits || []; renderTags();
+}).catch(e => KB.toast(e.message, true)); else renderTags();
+</script></body></html>

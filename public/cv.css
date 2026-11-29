@@ -1,0 +1,101 @@
+/* KariyerBul — CV Stüdyosu: şablonlar + yazdırma (PDF) stilleri */
+@font-face{font-family:"CMU Serif";font-style:normal;font-weight:500;src:url(/fonts/cmu-serif-500-roman.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"CMU Serif";font-style:italic;font-weight:500;src:url(/fonts/cmu-serif-500-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"CMU Serif";font-style:normal;font-weight:700;src:url(/fonts/cmu-serif-700-roman.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"CMU Serif";font-style:italic;font-weight:700;src:url(/fonts/cmu-serif-700-italic.woff2) format("woff2");font-display:swap}
+
+/* ---------- Ortak sayfa ---------- */
+.cv-sheet{width:794px;box-sizing:border-box;background:#fff;color:#111827;font-size:calc(var(--fs,1) * 10pt);line-height:1.4;text-align:left;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;font-family:'Figtree',system-ui,sans-serif}
+.cv-sheet *{box-sizing:border-box}
+.cv-sheet h1,.cv-sheet h2,.cv-sheet h3,.cv-sheet p,.cv-sheet ul{margin:0;padding:0}
+.cv-sheet ul{list-style:disc;padding-left:1.15em;margin-top:.15em}
+.cv-sheet li{margin:.08em 0}
+.cv-sheet a{color:inherit;text-decoration:none}
+.cv-it{break-inside:avoid;margin-bottom:.6em}
+.cv-row{display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.cv-row>span:last-child{white-space:nowrap}
+.cv-muted{color:#64748b}
+.cv-sheet h2{break-after:avoid}
+.cv-empty{color:#94a3b8;font-style:italic}
+
+/* ---------- 1) LaTeX Klasik ---------- */
+.t-klasik{font-family:"CMU Serif","Latin Modern Roman",Georgia,serif;font-size:calc(var(--fs,1) * 10.5pt);padding:14mm 16mm;line-height:1.32}
+.t-klasik .k-head{text-align:center;margin-bottom:.3em}
+.t-klasik h1{font-size:2.15em;font-weight:700;font-variant:small-caps;letter-spacing:.03em;line-height:1.1}
+.t-klasik .k-sub{font-style:italic;margin-top:.15em}
+.t-klasik .k-contact{margin-top:.25em;font-size:.95em}
+.t-klasik h2{font-variant:small-caps;font-weight:700;font-size:1.18em;letter-spacing:.03em;border-bottom:.8pt solid var(--ac);color:var(--ac);margin:.95em 0 .45em;padding-bottom:.08em}
+.t-klasik .cv-it .cv-row:first-child b{font-weight:700}
+.t-klasik .cv-sub{font-style:italic}
+
+/* ---------- 2) Modern Kenar Çubuğu ---------- */
+.t-modern{padding:0;min-height:296.5mm;background:linear-gradient(90deg,var(--ac) 0 32.5%,#fff 32.5% 100%)}
+.t-modern .m-wrap{display:flex;align-items:stretch;min-height:296.5mm}
+.t-modern .m-side{width:32.5%;color:#fff;padding:14mm 7mm;display:flex;flex-direction:column;gap:1.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-modern .m-avatar{width:5.2em;height:5.2em;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:1.7em;font-weight:800;font-family:'Bricolage Grotesque','Figtree',sans-serif}
+.t-modern .m-side h2{font-size:.82em;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.45);padding-bottom:.3em;margin-bottom:.5em;color:#fff}
+.t-modern .m-side p,.t-modern .m-side li{font-size:.92em;word-break:break-word}
+.t-modern .m-chip{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:.12em .65em;margin:0 .25em .3em 0;font-size:.85em;font-weight:600}
+.t-modern .m-main{width:67.5%;padding:14mm 11mm 14mm 10mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-modern h1{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:2.3em;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.t-modern .m-title{color:var(--ac);font-weight:700;font-size:1.1em;margin-top:.25em}
+.t-modern .m-main h2{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:1.1em;font-weight:800;color:var(--ac);margin:1.2em 0 .5em;display:flex;align-items:center;gap:.5em}
+.t-modern .m-main h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--ac),transparent);opacity:.35}
+.t-modern .cv-it{padding-left:.9em;border-left:2px solid #e5e7eb;position:relative}
+.t-modern .cv-it::before{content:"";position:absolute;left:-5px;top:.4em;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+
+/* ---------- 3) Minimal ---------- */
+.t-minimal{padding:16mm 16mm;font-size:calc(var(--fs,1) * 9.8pt)}
+.t-minimal h1{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:2.7em;font-weight:600;letter-spacing:-.02em;line-height:1}
+.t-minimal .n-title{margin-top:.4em;color:var(--ac);font-weight:600;font-size:1.1em}
+.t-minimal .n-contact{display:flex;flex-wrap:wrap;gap:.2em 1.2em;margin-top:.6em;color:#475569;font-size:.95em;padding-bottom:1em;border-bottom:1px solid #e2e8f0}
+.t-minimal .n-sec{display:grid;grid-template-columns:30mm 1fr;gap:0 6mm;margin-top:1.1em}
+.t-minimal h2{font-size:.78em;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--ac);padding-top:.15em}
+
+/* ---------- 4) Kurumsal Şerit ---------- */
+.t-kurumsal{padding:0;min-height:296.5mm}
+.t-kurumsal .q-band{background:var(--ac);color:#fff;padding:12mm 14mm 9mm;display:flex;justify-content:space-between;gap:1.5em;align-items:flex-end}
+.t-kurumsal h1{font-family:'Bricolage Grotesque','Figtree',sans-serif;font-size:2.4em;font-weight:800;line-height:1.05}
+.t-kurumsal .q-title{opacity:.92;font-weight:600;margin-top:.3em;font-size:1.1em}
+.t-kurumsal .q-contact{text-align:right;font-size:.92em;line-height:1.6}
+.t-kurumsal .q-body{display:flex;align-items:stretch}
+.t-kurumsal .q-main{width:66%;padding:8mm 8mm 12mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-kurumsal .q-side{width:34%;background:#f3f4f8;padding:8mm 10mm 12mm 7mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.t-kurumsal h2{font-size:.88em;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);border-bottom:2px solid var(--ac);padding-bottom:.25em;margin:1.1em 0 .55em}
+.t-kurumsal .q-main>section:first-child h2,.t-kurumsal .q-side>section:first-child h2{margin-top:0}
+.t-kurumsal .q-chip{display:inline-block;background:#fff;border:1px solid #d9dbe6;border-radius:6px;padding:.1em .55em;margin:0 .25em .3em 0;font-size:.88em;font-weight:600}
+
+/* ---------- 5) Akademik ---------- */
+.t-akademik{font-family:"CMU Serif","Latin Modern Roman",Georgia,serif;font-size:calc(var(--fs,1) * 10.5pt);padding:14mm 17mm;line-height:1.34}
+.t-akademik .a-head{display:flex;justify-content:space-between;gap:1.5em;align-items:flex-end;border-bottom:1.6pt solid var(--ac);padding-bottom:.55em}
+.t-akademik h1{font-size:2em;font-weight:700;line-height:1.1}
+.t-akademik .a-title{font-style:italic;margin-top:.2em}
+.t-akademik .a-contact{text-align:right;font-size:.93em;line-height:1.5}
+.t-akademik h2{font-weight:700;font-size:1.08em;margin:1em 0 .4em;color:var(--ac);display:flex;gap:.6em;align-items:center}
+.t-akademik h2::after{content:"";flex:1;border-top:.6pt solid #9ca3af}
+.t-akademik .a-line{margin:.18em 0}
+.t-akademik .a-line b{display:inline-block;min-width:7.5em}
+.t-akademik .cv-sub{font-style:italic}
+
+/* ---------- Ön izleme / stüdyo ---------- */
+#cv-stage{background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 10px,#eef2f7 10px,#eef2f7 20px)}
+#cv-sheet-wrap{transform-origin:top left;box-shadow:0 20px 50px -20px rgba(27,18,48,.45);width:794px}
+.cv-thumb{flex:none;width:112px;border-radius:12px;border:2px solid #e6d9fb;background:#fff;padding:4px;transition:all .15s;text-align:center}
+.cv-thumb:hover{border-color:#a97ff0;transform:translateY(-2px)}
+.cv-thumb.active{border-color:#7d2ae8;box-shadow:0 8px 20px -8px rgba(125,42,232,.6)}
+.cv-thumb .cv-thumb-view{width:104px;height:147px;overflow:hidden;border-radius:6px;background:#fff;position:relative;border:1px solid #eee}
+.cv-thumb .cv-sheet{transform:scale(.131);transform-origin:top left;position:absolute;left:0;top:0;height:1123px;overflow:hidden;pointer-events:none}
+.cv-swatch{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px #d8bcff;transition:transform .15s}
+.cv-swatch:hover{transform:scale(1.12)} .cv-swatch.active{box-shadow:0 0 0 2.5px #7d2ae8}
+
+/* ---------- Yazdırma (PDF) ---------- */
+#cv-print-root{display:none}
+@media print{
+  body.printing-cv{background:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body.printing-cv>*:not(#cv-print-root){display:none!important}
+  body.printing-cv #cv-print-root{display:block!important}
+  #cv-print-root .cv-sheet{width:100%;transform:none!important;box-shadow:none}
+  #cv-print-root .t-klasik,#cv-print-root .t-minimal,#cv-print-root .t-akademik,
+  #cv-print-root .cv-sheet.cv-margin{padding:0!important}
+}

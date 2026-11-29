@@ -13,17 +13,19 @@ const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/kariye
 const JWT_SECRET = process.env.JWT_SECRET || require('crypto').randomBytes(32).toString('hex');
 if (!process.env.JWT_SECRET) console.warn('⚠ JWT_SECRET tanımlı değil; sunucu yeniden başlayınca oturumlar kapanır.');
 const COOKIE = 'kb_token';
+const APP_STATUSES = ['Başvuru Alındı', 'İnceleniyor', 'Mülakat', 'Teklif', 'Sonuçsuz / Olumsuz'];
+const JOB_STATUSES = ['Yayında', 'Taslak', 'Kapalı'];
 
 // ---------- MongoDB modelleri ----------
 const userSchema = new mongoose.Schema({
   email: { type: String, required: true, unique: true, lowercase: true, trim: true },
   passwordHash: { type: String, required: true },
   role: { type: String, enum: ['seeker', 'company'], default: 'seeker' }, // iş arayan / şirket
-  profile: { type: mongoose.Schema.Types.Mixed, default: {} },   // ad, ünvan, özet, yetkinlikler, deneyimler, eğitim, projeler, diller, referanslar, meslektaşlar
-  savedIds: { type: [String], default: [] },                      // kaydedilen ilanlar
-  viewedIds: { type: [String], default: [] },                     // incelenen ilanlar (kişiselleştirme)
-  notForMeIds: { type: [String], default: [] },                   // "bana göre değil" işaretlenenler (öğrenme)
-  applications: { type: [mongoose.Schema.Types.Mixed], default: [] } // başvurular
+  profile: { type: mongoose.Schema.Types.Mixed, default: {} },
+  savedIds: { type: [String], default: [] },
+  viewedIds: { type: [String], default: [] },
+  notForMeIds: { type: [String], default: [] },
+  applications: { type: [mongoose.Schema.Types.Mixed], default: [] }
 }, { timestamps: true });
 const User = mongoose.model('User', userSchema);
 const Job = mongoose.model('Job', new mongoose.Schema({ id: { type: String, unique: true } }, { strict: false }));
@@ -37,9 +39,11 @@ async function seedJobs() {
 // ---------- Yardımcılar ----------
 const PROFILE_KEYS = [
   'name', 'title', 'location', 'email', 'phone', 'summary',
-  'skills', 'experiences', 'education', 'projects', 'languages', 'references', 'colleagues'
+  'skills', 'experiences', 'education', 'projects', 'languages', 'references', 'colleagues',
+  'sector', 'size', 'website', 'about' // şirket profili alanları
 ];
 const str = (v, max = 4000) => String(v ?? '').slice(0, max);
+const strList = (v, n, max) => (Array.isArray(v) ? v : []).slice(0, n).map(s => str(s, max).trim()).filter(Boolean);
 function cleanProfile(p = {}) {
   const out = {};
   for (const k of PROFILE_KEYS) {
@@ -68,10 +72,9 @@ function cleanProfile(p = {}) {
       out.colleagues = (Array.isArray(p.colleagues) ? p.colleagues : []).slice(0, 20)
         .map(e => ({ id: str(e?.id, 40), name: str(e?.name, 120), role: str(e?.role, 150), company: str(e?.company, 150), note: str(e?.note, 400) }));
     } else {
-      out[k] = str(p[k], k === 'summary' ? 2500 : 200);
+      out[k] = str(p[k], (k === 'summary' || k === 'about') ? 2500 : 200);
     }
   }
-  // Geriye dönük uyumluluk: eski tek dil alanı
   if ((!out.languages || out.languages.length === 0) && p.language) {
     out.languages = [{ id: 'lang-legacy', lang: str(p.language, 80), level: '' }];
   }
@@ -82,6 +85,8 @@ const initials = n => (String(n).trim().split(/\s+/).map(w => w[0]).slice(0, 2).
 const setCookie = (res, uid) => res.cookie(COOKIE, jwt.sign({ uid }, JWT_SECRET, { expiresIn: '7d' }), {
   httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 7 * 864e5
 });
+const daysSince = d => Math.max(0, Math.floor((Date.now() - new Date(d).getTime()) / 864e5));
+const postedLabel = n => n === 0 ? 'Bugün yayınlandı' : n === 1 ? 'Dün yayınlandı' : `${n} gün önce yayınlandı`;
 
 async function auth(req, res, next) {
   try {
@@ -93,6 +98,11 @@ async function auth(req, res, next) {
     if (req.path.startsWith('/api/')) return res.status(401).json({ error: 'Oturum gerekli. Lütfen giriş yapın.' });
     res.redirect('/');
   }
+}
+function companyOnly(req, res, next) {
+  if (req.user.role === 'company') return next();
+  if (req.originalUrl.startsWith('/api/')) return res.status(403).json({ error: 'Bu alan yalnızca şirket hesapları içindir.' });
+  res.redirect('/app');
 }
 
 // ---------- Uygulama ----------
@@ -115,7 +125,7 @@ app.post('/api/auth/register', authLimiter, async (req, res) => {
     profile: cleanProfile({ name, email, title: role === 'company' ? 'Şirket hesabı' : 'Yeni aday' })
   });
   setCookie(res, user.id);
-  res.status(201).json({ ok: true });
+  res.status(201).json({ ok: true, role });
 });
 
 app.post('/api/auth/login', authLimiter, async (req, res) => {
@@ -123,12 +133,12 @@ app.post('/api/auth/login', authLimiter, async (req, res) => {
   if (!user || !(await bcrypt.compare(str(req.body.password, 200), user.passwordHash)))
     return res.status(401).json({ error: 'E-posta veya şifre hatalı.' });
   setCookie(res, user.id);
-  res.json({ ok: true });
+  res.json({ ok: true, role: user.role });
 });
 
 app.post('/api/auth/logout', (req, res) => { res.clearCookie(COOKIE); res.json({ ok: true }); });
 
-app.get('/api/me', auth, (req, res) => res.json({ email: req.user.email, profile: req.user.profile }));
+app.get('/api/me', auth, (req, res) => res.json({ email: req.user.email, role: req.user.role, profile: req.user.profile }));
 
 app.put('/api/me/state', auth, async (req, res) => {
   const { profile, savedIds, viewedIds, notForMeIds, applications } = req.body || {};
@@ -163,10 +173,171 @@ app.post('/api/ai/letter', auth, async (req, res) => {
   res.status(502).json({ error: 'AI servisine ulaşılamadı.' });
 });
 
-// Ana uygulama: şablona kullanıcının kendi verisi gömülür
+// ---------- ŞİRKET API ----------
+const C = [auth, companyOnly];
+
+function cleanJob(b = {}) {
+  const title = str(b.title, 140).trim();
+  const job = {
+    title,
+    city: str(b.city, 60).trim(), district: str(b.district, 60).trim(),
+    workMode: ['Ofisten', 'Hibrit', 'Uzaktan'].includes(b.workMode) ? b.workMode : 'Ofisten',
+    experienceLevel: ['Yeni Mezun / Stajyer', '0-2 Yıl', '2-5 Yıl', '5+ Yıl'].includes(b.experienceLevel) ? b.experienceLevel : '0-2 Yıl',
+    department: str(b.department, 80).trim(),
+    salaryRange: str(b.salaryRange, 60).trim(),
+    education: str(b.education, 200).trim(),
+    description: str(b.description, 3000).trim(),
+    skills: strList(b.skills, 30, 40),
+    benefits: strList(b.benefits, 20, 40),
+    responsibilities: strList(b.responsibilities, 15, 300),
+    qualifications: strList(b.qualifications, 15, 300),
+    status: JOB_STATUSES.includes(b.status) ? b.status : 'Yayında'
+  };
+  return job;
+}
+
+async function companyJobIds(uid) {
+  return (await Job.find({ ownerId: String(uid) }, { id: 1, _id: 0 }).lean()).map(j => j.id);
+}
+
+// Şirketin tüm başvuruları (aday bilgisiyle birlikte)
+async function collectApplications(uid) {
+  const ids = await companyJobIds(uid);
+  if (!ids.length) return [];
+  const users = await User.find({ role: 'seeker', 'applications.jobId': { $in: ids } }, { profile: 1, email: 1, applications: 1 }).lean();
+  const out = [];
+  for (const u of users) {
+    for (const a of u.applications || []) {
+      if (!ids.includes(a.jobId)) continue;
+      out.push({
+        candidateId: String(u._id), jobId: a.jobId, jobTitle: a.jobTitle,
+        name: a.applicantName || u.profile?.name || 'Aday', email: a.applicantEmail || u.email, phone: a.applicantPhone || u.profile?.phone || '',
+        headline: u.profile?.title || '', skills: (u.profile?.skills || []).slice(0, 8),
+        matchScore: a.matchScore ?? null, coverLetter: a.coverLetter || '',
+        status: APP_STATUSES.includes(a.status) ? a.status : 'Başvuru Alındı',
+        appliedAt: a.appliedAt || '', appliedTs: a.appliedTs || null
+      });
+    }
+  }
+  return out;
+}
+
+app.get('/api/company/overview', C, async (req, res) => {
+  const jobs = await Job.find({ ownerId: String(req.user._id) }, { _id: 0, __v: 0 }).lean();
+  const apps = await collectApplications(req.user._id);
+  const ids = jobs.map(j => j.id);
+  const views = ids.length ? await User.countDocuments({ role: 'seeker', viewedIds: { $in: ids } }) : 0;
+  const perJob = jobs.map(j => ({
+    id: j.id, title: j.title, status: j.status, city: j.city, workMode: j.workMode,
+    applicants: apps.filter(a => a.jobId === j.id).length,
+    days: daysSince(j.createdAt || Date.now())
+  })).sort((a, b) => b.applicants - a.applicants);
+  const byStatus = Object.fromEntries(APP_STATUSES.map(s => [s, apps.filter(a => a.status === s).length]));
+  res.json({
+    company: req.user.profile?.name || '',
+    totals: {
+      jobs: jobs.length, live: jobs.filter(j => j.status === 'Yayında').length, drafts: jobs.filter(j => j.status === 'Taslak').length,
+      applications: apps.length, interviews: byStatus['Mülakat'] || 0, views
+    },
+    byStatus, perJob,
+    recent: apps.slice(0, 6)
+  });
+});
+
+app.get('/api/company/jobs', C, async (req, res) => {
+  const jobs = await Job.find({ ownerId: String(req.user._id) }, { _id: 0, __v: 0 }).lean();
+  const apps = await collectApplications(req.user._id);
+  jobs.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  res.json(jobs.map(j => ({ ...j, applicants: apps.filter(a => a.jobId === j.id).length })));
+});
+
+app.get('/api/company/jobs/:id', C, async (req, res) => {
+  const j = await Job.findOne({ id: req.params.id, ownerId: String(req.user._id) }, { _id: 0, __v: 0 }).lean();
+  if (!j) return res.status(404).json({ error: 'İlan bulunamadı.' });
+  res.json(j);
+});
+
+app.post('/api/company/jobs', C, async (req, res) => {
+  const j = cleanJob(req.body);
+  if (j.title.length < 3) return res.status(400).json({ error: 'İlan başlığı en az 3 karakter olmalı.' });
+  if (j.status === 'Yayında' && (!j.city || j.description.length < 30))
+    return res.status(400).json({ error: 'Yayınlamak için şehir ve en az 30 karakterlik açıklama gerekli. Aksi halde taslak olarak kaydedin.' });
+  const id = 'c-' + require('crypto').randomBytes(5).toString('hex');
+  const doc = await Job.create({
+    ...j, id, ownerId: String(req.user._id), company: req.user.profile?.name || 'Şirket',
+    daysAgo: 0, postedLabel: postedLabel(0), createdAt: new Date().toISOString()
+  });
+  res.status(201).json({ ok: true, id: doc.id });
+});
+
+app.put('/api/company/jobs/:id', C, async (req, res) => {
+  const j = cleanJob(req.body);
+  if (j.title.length < 3) return res.status(400).json({ error: 'İlan başlığı en az 3 karakter olmalı.' });
+  if (j.status === 'Yayında' && (!j.city || j.description.length < 30))
+    return res.status(400).json({ error: 'Yayınlamak için şehir ve en az 30 karakterlik açıklama gerekli.' });
+  const r = await Job.updateOne({ id: req.params.id, ownerId: String(req.user._id) }, { $set: j });
+  if (!r.matchedCount) return res.status(404).json({ error: 'İlan bulunamadı.' });
+  res.json({ ok: true });
+});
+
+app.patch('/api/company/jobs/:id/status', C, async (req, res) => {
+  if (!JOB_STATUSES.includes(req.body.status)) return res.status(400).json({ error: 'Geçersiz durum.' });
+  const r = await Job.updateOne({ id: req.params.id, ownerId: String(req.user._id) }, { $set: { status: req.body.status } });
+  if (!r.matchedCount) return res.status(404).json({ error: 'İlan bulunamadı.' });
+  res.json({ ok: true });
+});
+
+app.delete('/api/company/jobs/:id', C, async (req, res) => {
+  const r = await Job.deleteOne({ id: req.params.id, ownerId: String(req.user._id) });
+  if (!r.deletedCount) return res.status(404).json({ error: 'İlan bulunamadı.' });
+  res.json({ ok: true });
+});
+
+app.get('/api/company/applications', C, async (req, res) => {
+  res.json(await collectApplications(req.user._id));
+});
+
+app.patch('/api/company/applications/status', C, async (req, res) => {
+  const { candidateId, jobId, status } = req.body || {};
+  if (!APP_STATUSES.includes(status)) return res.status(400).json({ error: 'Geçersiz durum.' });
+  if (!(await companyJobIds(req.user._id)).includes(String(jobId))) return res.status(403).json({ error: 'Bu ilan size ait değil.' });
+  if (!mongoose.isValidObjectId(candidateId)) return res.status(400).json({ error: 'Geçersiz aday.' });
+  const r = await User.updateOne({ _id: candidateId, 'applications.jobId': String(jobId) }, { $set: { 'applications.$.status': status } });
+  if (!r.matchedCount) return res.status(404).json({ error: 'Başvuru bulunamadı.' });
+  res.json({ ok: true });
+});
+
+app.get('/api/company/profile', C, (req, res) => res.json({ email: req.user.email, profile: req.user.profile }));
+app.put('/api/company/profile', C, async (req, res) => {
+  const p = { ...(req.user.profile || {}), ...req.body };
+  if (str(p.name, 200).trim().length < 2) return res.status(400).json({ error: 'Şirket adı en az 2 karakter olmalı.' });
+  req.user.profile = cleanProfile(p);
+  req.user.markModified('profile');
+  await req.user.save();
+  await Job.updateMany({ ownerId: String(req.user._id) }, { $set: { company: req.user.profile.name } });
+  res.json({ ok: true });
+});
+
+// ---------- Sayfalar ----------
+const COMPANY_PAGES = {
+  '/company': 'panel.html', '/company/ilan-yayimla': 'ilan-yayimla.html',
+  '/company/ilanlarim': 'ilanlarim.html', '/company/basvurular': 'basvurular.html', '/company/profil': 'sirket-profil.html'
+};
+for (const [route, file] of Object.entries(COMPANY_PAGES)) {
+  app.get(route, ...C, (req, res) => {
+    const p = req.user.profile || {};
+    const html = fs.readFileSync(path.join(__dirname, 'views', 'company', file), 'utf8')
+      .replace(/\{\{COMPANY\}\}/g, esc(p.name || 'Şirketim')).replace(/\{\{INITIALS\}\}/g, esc(initials(p.name || 'S')));
+    res.set('Cache-Control', 'no-store').type('html').send(html);
+  });
+}
+
+// Ana uygulama (iş arayan)
 app.get('/app', auth, async (req, res) => {
   const u = req.user, p = u.profile || {};
-  const jobs = await Job.find({}, { _id: 0, __v: 0 }).lean();
+  if (u.role === 'company') return res.redirect('/company');
+  const jobs = (await Job.find({ status: { $nin: ['Taslak', 'Kapalı'] } }, { _id: 0, __v: 0, ownerId: 0 }).lean())
+    .map(j => j.createdAt ? { ...j, daysAgo: daysSince(j.createdAt), postedLabel: postedLabel(daysSince(j.createdAt)) } : j);
   jobs.sort((a, b) => a.id.localeCompare(b.id));
   const boot = {
     jobs,

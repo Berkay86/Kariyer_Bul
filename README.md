@@ -9,6 +9,24 @@ Express + MongoDB (Mongoose) ile çalışan, her kullanıcının kendi profili o
 - Kaydedilen ilanlar, başvurular, AI niyet mektubu (Gemini veya yerleşik yedek)
 - Canva tarzı modern arayüz (mor → turkuaz, yuvarlak kartlar, yumuşak gölgeler)
 
+## Şirket paneli (`/company`)
+Şirket hesabıyla giriş yapınca otomatik açılır. Her sayfa ayrı tasarlanmıştır:
+- `/company` — Panel: toplam başvuru, yayındaki ilan, mülakat, görüntülenme, ilan bazlı başvuru çubukları, başvuru hunisi
+- `/company/ilan-yayimla` — 5 adımlı ilan formu + adayların göreceği canlı önizleme (taslak / yayımla, `?duzenle=ID` ile düzenleme)
+- `/company/ilanlarim` — Yayında / Taslak / Kapalı sekmeleri, başvuru sayısı, yayından kaldır, sil
+- `/company/basvurular` — Aşama panosu (Başvuru Alındı → İnceleniyor → Mülakat → Teklif → Olumsuz), aday detayı ve niyet mektubu
+- `/company/profil` — Şirket bilgileri (ilanlarda şirket adı buradan gelir)
+
+Yayımlanan ilanlar iş arayanların akışına otomatik düşer; adayların başvuruları şirket panelinde görünür.
+
+## CV Stüdyosu (Özgeçmişim sekmesi)
+Özgeçmiş bilgileri girildikçe sağdaki A4 CV **anlık** güncellenir (ad, özet, deneyim, eğitim, projeler, yetkinlikler, diller, referanslar).
+- 5 şablon: LaTeX Klasik, Modern (kenar çubuklu), Minimal, Kurumsal, Akademik — küçük resimler kendi verinizle çizilir
+- Vurgu rengi, yazı boyutu ve CV'de görünecek bölümleri seçme (tercihler tarayıcıda saklanır)
+- **PDF indir**: yazdırma penceresinde "PDF olarak kaydet" (vektör, seçilebilir metin, A4, çok sayfaya taşar)
+- **LaTeX (.tex) indir**: Overleaf'te pdfLaTeX ile derlenir
+- Dosyalar: `public/cv.js`, `public/cv.css`, `public/fonts/` (CMU Serif — LaTeX görünümü için, OFL lisanslı)
+
 ## Kurulum
 1. `npm install`
 2. `.env.example` dosyasını `.env` olarak kopyalayın; `MONGODB_URI` ve `JWT_SECRET` değerlerini girin.
@@ -20,7 +38,8 @@ Express + MongoDB (Mongoose) ile çalışan, her kullanıcının kendi profili o
 ## Yapı
 - `server.js` — API, oturum (JWT + httpOnly çerez), MongoDB modelleri, AI niyet mektubu vekil servisi
 - `public/index.html` — Giriş / hesap oluşturma (iş arayan veya şirket)
-- `views/app.html` — Ana uygulama; sunucu, giriş yapan kullanıcının verisini sayfaya gömer
+- `views/company/*.html`, `public/company.css`, `public/company.js` — Şirket paneli sayfaları ve ortak kabuk
+- `views/app.html` — Ana uygulama (iş arayan); sunucu, giriş yapan kullanıcının verisini sayfaya gömer
 - `public/theme.css` — Canva tarzı tema
 
 ## Veri modeli

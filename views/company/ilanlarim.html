@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>İlanlarım — KariyerBul Şirket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["Figtree","system-ui","sans-serif"],display:["Bricolage Grotesque","Figtree","sans-serif"]},colors:{brand:{50:"#f6efff",100:"#ebdcff",200:"#d8bcff",500:"#8b3dff",600:"#7d2ae8",700:"#5a18b6"},mint:{50:"#e8fbfc",100:"#c6f4f6",500:"#00c4cc",600:"#08a3aa",700:"#07838a"}}}}}</script>
+  <link rel="stylesheet" href="/company.css" />
+</head>
+<body class="antialiased" data-company="{{COMPANY}}" data-initials="{{INITIALS}}">
+<script src="/company.js"></script>
+<script>
+const main = KB.init('/company/ilanlarim', 'bg-gradient-to-br from-slate-800 via-brand-700 to-brand-600', 'İlanlarım', 'Yayındaki, taslak ve kapalı tüm ilanların. Başvuru sayılarını buradan takip et.', '<a href="/company/ilan-yayimla" class="btn bg-white text-brand-700 shadow-lg">+ Yeni ilan</a>');
+const $ = KB.$, esc = KB.esc;
+main.innerHTML = `<div class="flex flex-wrap gap-2 mb-5" id="tabs"></div><div id="list" class="grid md:grid-cols-2 gap-4">${'<div class="skeleton h-52"></div>'.repeat(2)}</div>`;
+let jobs = [], tab = 'Tümü';
+function draw() {
+  const tabs = ['Tümü', 'Yayında', 'Taslak', 'Kapalı'];
+  $('#tabs').innerHTML = tabs.map(t => { const n = t === 'Tümü' ? jobs.length : jobs.filter(j => j.status === t).length; return `<button data-t="${t}" class="chip text-sm px-4 py-2 ${t === tab ? 'bg-brand-600 text-white shadow-lg' : 'bg-white border border-[#e7ddfa] text-slate-600'}">${t} · ${n}</button>`; }).join('');
+  const v = tab === 'Tümü' ? jobs : jobs.filter(j => j.status === tab);
+  $('#list').innerHTML = v.length ? v.map((j, i) => `
+   <article class="card card-hover p-5 pop" style="animation-delay:${i * 50}ms">
+    <div class="flex justify-between gap-3"><div class="min-w-0"><h3 class="font-display text-lg font-extrabold leading-tight">${esc(j.title)}</h3><p class="text-sm text-slate-500 mt-1">${esc(j.city)}${j.district ? ' / ' + esc(j.district) : ''} • ${esc(j.workMode)} • ${esc(j.experienceLevel)}</p></div><span class="chip h-fit ${KB.JOB_STYLE[j.status]}">${j.status}</span></div>
+    <a href="/company/basvurular?ilan=${encodeURIComponent(j.id)}" class="mt-4 flex items-center justify-between p-3 rounded-2xl bg-gradient-to-r from-brand-50 to-mint-50 hover:from-brand-100"><span class="text-sm font-bold text-slate-600">Başvuru</span><span class="font-display text-3xl font-extrabold text-brand-700">${j.applicants}</span></a>
+    <div class="flex flex-wrap gap-2 mt-4">
+     <a class="btn btn-ghost !py-2" href="/company/ilan-yayimla?duzenle=${encodeURIComponent(j.id)}">Düzenle</a>
+     ${j.status === 'Yayında' ? `<button class="btn btn-ghost !py-2" data-st="Kapalı" data-id="${j.id}">Yayından kaldır</button>` : `<button class="btn btn-ghost !py-2" data-st="Yayında" data-id="${j.id}">Yayınla</button>`}
+     <button class="btn btn-danger !py-2 ml-auto" data-del="${j.id}">Sil</button></div>
+   </article>`).join('') : `<div class="md:col-span-2 text-center card p-12"><div class="text-5xl mb-2">🗂️</div><p class="font-bold text-lg">Bu kategoride ilan yok</p><a href="/company/ilan-yayimla" class="btn btn-primary mt-4">İlan oluştur</a></div>`;
+}
+const load = () => KB.api('/api/company/jobs').then(d => { jobs = d; draw(); }).catch(e => KB.toast(e.message, true));
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-t]'); if (t) { tab = t.dataset.t; draw(); }
+  const s = e.target.closest('[data-st]'); if (s) { try { await KB.api(`/api/company/jobs/${s.dataset.id}/status`, 'PATCH', { status: s.dataset.st }); KB.toast('İlan güncellendi'); load(); } catch (er) { KB.toast(er.message, true); } }
+  const d = e.target.closest('[data-del]'); if (d && confirm('Bu ilan kalıcı olarak silinsin mi? Bu işlem geri alınamaz.')) { try { await KB.api('/api/company/jobs/' + d.dataset.del, 'DELETE'); KB.toast('İlan silindi'); load(); } catch (er) { KB.toast(er.message, true); } }
+});
+load();
+</script></body></html>

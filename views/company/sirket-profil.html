@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Şirket Profili — KariyerBul Şirket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["Figtree","system-ui","sans-serif"],display:["Bricolage Grotesque","Figtree","sans-serif"]},colors:{brand:{50:"#f6efff",100:"#ebdcff",200:"#d8bcff",500:"#8b3dff",600:"#7d2ae8",700:"#5a18b6"},mint:{50:"#e8fbfc",100:"#c6f4f6",500:"#00c4cc",600:"#08a3aa",700:"#07838a"}}}}}</script>
+  <link rel="stylesheet" href="/company.css" />
+</head>
+<body class="antialiased" data-company="{{COMPANY}}" data-initials="{{INITIALS}}">
+<script src="/company.js"></script>
+<script>
+const main = KB.init('/company/profil', 'bg-gradient-to-br from-amber-400 via-pink-500 to-brand-600', 'Şirket profili', 'Adaylar ilanlarında şirket adını ve bu bilgileri görür. Güncel tut.', '');
+const $ = KB.$, esc = KB.esc;
+main.innerHTML = `<form id="f" class="grid lg:grid-cols-[1fr_340px] gap-5 items-start" novalidate>
+ <section class="card p-6 space-y-4">
+  <div><label class="lbl" for="name">Şirket adı *</label><input id="name" class="inp" maxlength="200" /></div>
+  <div class="grid sm:grid-cols-2 gap-4"><div><label class="lbl" for="sector">Sektör</label><input id="sector" class="inp" placeholder="Otomotiv, Yazılım..." /></div>
+   <div><label class="lbl" for="size">Çalışan sayısı</label><select id="size" class="inp"><option value="">Seçin</option><option>1-10</option><option>11-50</option><option>51-200</option><option>201-1000</option><option>1000+</option></select></div></div>
+  <div class="grid sm:grid-cols-2 gap-4"><div><label class="lbl" for="location">Merkez şehir</label><input id="location" class="inp" placeholder="İzmir" /></div>
+   <div><label class="lbl" for="website">Web sitesi</label><input id="website" class="inp" placeholder="https://sirketim.com" /></div></div>
+  <div class="grid sm:grid-cols-2 gap-4"><div><label class="lbl" for="phone">Telefon</label><input id="phone" class="inp" /></div>
+   <div><label class="lbl" for="email">İletişim e-postası</label><input id="email" type="email" class="inp" /></div></div>
+  <div><label class="lbl" for="about">Şirket hakkında</label><textarea id="about" rows="6" class="inp" placeholder="Kültürünüz, ürünleriniz, neden sizinle çalışmalı?"></textarea></div>
+  <p id="err" role="alert" class="hidden text-sm font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-2xl px-4 py-3"></p>
+  <button class="btn btn-primary" id="save" type="submit">Profili kaydet</button>
+ </section>
+ <aside class="card p-6 text-center lg:sticky lg:top-6"><div id="logo" class="w-24 h-24 mx-auto rounded-3xl bg-gradient-to-br from-brand-600 to-mint-500 text-white text-4xl font-extrabold flex items-center justify-center shadow-xl"></div>
+  <h3 id="pn" class="font-display text-xl font-extrabold mt-4"></h3><p id="ps" class="text-sm text-slate-500 mt-1"></p><p id="pw" class="text-sm font-bold text-brand-700 mt-2 break-all"></p></aside></form>`;
+const F = ['name','sector','size','location','website','phone','email','about'];
+function pv() { const n = $('#name').value.trim(); $('#logo').textContent = (n.split(/\s+/).map(w => w[0]).slice(0, 2).join('') || 'S').toLocaleUpperCase('tr-TR'); $('#pn').textContent = n || 'Şirket adı'; $('#ps').textContent = [$('#sector').value, $('#location').value, $('#size').value && $('#size').value + ' çalışan'].filter(Boolean).join(' • '); $('#pw').textContent = $('#website').value; }
+$('#f').addEventListener('input', pv);
+KB.api('/api/company/profile').then(d => { F.forEach(k => $('#' + k).value = (d.profile[k] || (k === 'email' ? d.email : '')) || ''); pv(); }).catch(e => KB.toast(e.message, true));
+$('#f').addEventListener('submit', async e => {
+  e.preventDefault(); $('#err').classList.add('hidden'); $('#save').disabled = true;
+  try { await KB.api('/api/company/profile', 'PUT', Object.fromEntries(F.map(k => [k, $('#' + k).value.trim()]))); KB.toast('Profil kaydedildi ✓'); }
+  catch (er) { $('#err').textContent = er.message; $('#err').classList.remove('hidden'); }
+  $('#save').disabled = false;
+});
+</script></body></html>

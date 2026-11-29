@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel — KariyerBul Şirket</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:["Figtree","system-ui","sans-serif"],display:["Bricolage Grotesque","Figtree","sans-serif"]},colors:{brand:{50:"#f6efff",100:"#ebdcff",200:"#d8bcff",500:"#8b3dff",600:"#7d2ae8",700:"#5a18b6"},mint:{50:"#e8fbfc",100:"#c6f4f6",500:"#00c4cc",600:"#08a3aa",700:"#07838a"}}}}}</script>
+  <link rel="stylesheet" href="/company.css" />
+</head>
+<body class="antialiased" data-company="{{COMPANY}}" data-initials="{{INITIALS}}">
+<script src="/company.js"></script>
+<script>
+const main = KB.init('/company', 'bg-gradient-to-br from-brand-600 via-brand-500 to-mint-500', 'Hoş geldin, ' + KB.esc(document.body.dataset.company) + ' 👋', 'İlanların ve adayların tek bakışta. Kaç kişi başvurmuş, hangi ilan öne çıkıyor — hepsi burada.',
+  '<a href="/company/ilan-yayimla" class="btn bg-white text-brand-700 shadow-lg">+ Yeni ilan yayımla</a><a href="/company/basvurular" class="btn bg-white/20 text-white">Başvuruları gör</a>');
+main.innerHTML = `
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-4" id="stats">${'<div class="skeleton h-32"></div>'.repeat(4)}</section>
+  <section class="grid lg:grid-cols-5 gap-5 mt-5">
+    <div class="card p-6 lg:col-span-3"><div class="flex items-center justify-between mb-4"><h2 class="font-display text-xl font-extrabold">İlan bazlı başvurular</h2><a href="/company/ilanlarim" class="text-sm font-bold text-brand-700 hover:underline">Tümü</a></div><div id="perjob" class="space-y-4"></div></div>
+    <div class="card p-6 lg:col-span-2"><h2 class="font-display text-xl font-extrabold mb-4">Başvuru hunisi</h2><div id="funnel" class="space-y-3"></div></div>
+  </section>
+  <section class="card p-6 mt-5"><div class="flex items-center justify-between mb-4"><h2 class="font-display text-xl font-extrabold">Son başvurular</h2><a href="/company/basvurular" class="text-sm font-bold text-brand-700 hover:underline">Hepsini yönet</a></div><div id="recent" class="grid md:grid-cols-2 gap-3"></div></section>`;
+const $ = KB.$, esc = KB.esc;
+KB.api('/api/company/overview').then(d => {
+  const t = d.totals;
+  const S = [['Toplam başvuru', t.applications, 'from-brand-600 to-brand-500', '📨'], ['Yayındaki ilan', t.live, 'from-mint-600 to-mint-500', '🟢'], ['Mülakat aşamasında', t.interviews, 'from-amber-500 to-orange-400', '🎯'], ['İlan görüntülenme (aday)', t.views, 'from-pink-500 to-rose-400', '👀']];
+  $('#stats').innerHTML = S.map(([l, v, g, e], i) => `<div class="card card-hover p-5 pop" style="animation-delay:${i * 70}ms"><div class="w-11 h-11 rounded-2xl bg-gradient-to-br ${g} flex items-center justify-center text-xl">${e}</div><div class="font-display text-4xl font-extrabold mt-3">${v}</div><div class="text-sm font-semibold text-slate-500">${l}</div></div>`).join('');
+  const max = Math.max(1, ...d.perJob.map(j => j.applicants));
+  $('#perjob').innerHTML = d.perJob.length ? d.perJob.slice(0, 6).map(j => `<div><div class="flex justify-between text-sm"><span class="font-bold truncate pr-3">${esc(j.title)} <span class="chip ${KB.JOB_STYLE[j.status]} ml-1">${j.status}</span></span><span class="font-extrabold text-brand-700">${j.applicants} başvuru</span></div><div class="h-2.5 rounded-full bg-brand-50 mt-1.5"><div class="h-2.5 rounded-full bg-gradient-to-r from-brand-600 to-mint-500" style="width:${j.applicants / max * 100}%"></div></div></div>`).join('')
+    : `<div class="text-center py-10"><div class="text-4xl mb-2">📝</div><p class="font-bold">Henüz ilanın yok</p><p class="text-sm text-slate-500 mb-4">İlk ilanını yayımla, adaylar gelmeye başlasın.</p><a href="/company/ilan-yayimla" class="btn btn-primary">İlan oluştur</a></div>`;
+  const tot = Math.max(1, t.applications);
+  $('#funnel').innerHTML = Object.entries(d.byStatus).map(([s, n]) => `<div class="flex items-center gap-3"><span class="chip ${KB.STATUS_STYLE[s]} w-36 justify-center">${s}</span><div class="flex-1 h-2.5 rounded-full bg-slate-100"><div class="h-2.5 rounded-full bg-brand-500" style="width:${n / tot * 100}%"></div></div><b class="w-6 text-right">${n}</b></div>`).join('');
+  $('#recent').innerHTML = d.recent.length ? d.recent.map(a => `<a href="/company/basvurular" class="flex items-center gap-3 p-3 rounded-2xl bg-brand-50/50 hover:bg-brand-50"><div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 to-mint-500 text-white font-extrabold flex items-center justify-center">${esc((a.name || 'A')[0])}</div><div class="min-w-0 flex-1"><div class="font-bold truncate">${esc(a.name)}</div><div class="text-xs text-slate-500 truncate">${esc(a.jobTitle)} • ${esc(a.appliedAt)}</div></div>${a.matchScore != null ? `<span class="chip bg-mint-100 text-mint-700">%${a.matchScore}</span>` : ''}</a>`).join('') : '<p class="text-slate-500 text-sm py-6">Henüz başvuru yok.</p>';
+}).catch(e => KB.toast(e.message, true));
+</script></body></html>
